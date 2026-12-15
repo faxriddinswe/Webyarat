@@ -39,6 +39,11 @@ export function unzipTo(zipPath: string): Record<string, Uint8Array> {
   return unzipSync(new Uint8Array(readFileSync(zipPath)));
 }
 
+/** Without a server AI key the quota panel appears; continue without topics. */
+export async function skipAi(page: Page) {
+  await page.getByRole("button", { name: "Mavzularsiz davom etish" }).click();
+}
+
 export async function generateZip(page: Page, fixture: string, outPath: string, siteUrl = "") {
   await page.goto("/");
   await page.setInputFiles('input[type="file"]', fixture);
@@ -51,6 +56,7 @@ export async function generateZip(page: Page, fixture: string, outPath: string, 
   }
   await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: "Saytni yaratish" }).click();
+  await skipAi(page);
   await page.getByRole("button", { name: "Saytni yasash" }).click();
   const link = page.getByRole("link", { name: /Zip faylni yuklab olish/ });
   await link.waitFor({ timeout: 90_000 });

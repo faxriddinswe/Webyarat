@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { skipAi } from "./helpers";
 
 test("upload fixture → review lists with reasons → move post", async ({ page }) => {
   await page.goto("/");
@@ -7,6 +8,7 @@ test("upload fixture → review lists with reasons → move post", async ({ page
   await page.getByLabel("Muallif ismi").fill("Aziz Rahimov");
   await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: "Saytni yaratish" }).click();
+  await skipAi(page);
   await expect(page.getByRole("heading", { name: "Natijani koʻrib chiqing" })).toBeVisible();
   const pubTab = page.getByRole("tab", { name: /Saytga chiqadi/ });
   const excTab = page.getByRole("tab", { name: /Chiqarib tashlandi/ });

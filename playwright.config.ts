@@ -7,7 +7,8 @@ export default defineConfig({
   webServer: {
     command: "pnpm exec next start -p 3100",
     url: "http://localhost:3100",
-    reuseExistingServer: true,
+    reuseExistingServer: false,
+    env: { GEMINI_API_KEY: "", UPSTASH_REDIS_REST_URL: "", UPSTASH_REDIS_REST_TOKEN: "" },
     timeout: 60_000,
   },
 });

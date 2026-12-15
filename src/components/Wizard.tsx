@@ -1,9 +1,12 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import type { TopicRef } from "@/ai/schemas";
 import { yearOf } from "@/core/dates";
 import type { Post } from "@/core/types";
 import { toSiteInput, zipFileName } from "@/lib/site-input";
+import { addTopic, deleteTopic, mergeTopics, renameTopic } from "@/lib/topics";
+import { useAi } from "@/lib/useAi";
 import { useAnalysis } from "@/lib/useAnalysis";
 import { useBuild } from "@/lib/useBuild";
 import { AnalysisStep } from "./AnalysisStep";
@@ -16,9 +19,16 @@ export function Wizard() {
   const [step, setStep] = useState(0);
   const [meta, setMeta] = useState<SiteMeta | null>(null);
   const [posts, setPosts] = useState<Post[]>([]);
+  const [topics, setTopics] = useState<TopicRef[]>([]);
+
+  const ai = useAi((finalPosts, finalTopics) => {
+    setPosts(finalPosts);
+    setTopics(finalTopics);
+    setStep(2);
+  });
   const analysis = useAnalysis((r) => {
     setPosts(r.posts);
-    setStep(2);
+    void ai.begin(r.posts);
   });
   const { start, reset } = analysis;
   const build = useBuild();
@@ -44,12 +54,23 @@ export function Wizard() {
       setPosts((ps) => ps.map((p) => (p.id === id ? { ...p, title } : p))),
     [],
   );
+  const setPostTopics = useCallback(
+    (id: number, t: string[]) =>
+      setPosts((ps) => ps.map((p) => (p.id === id ? { ...p, topics: t } : p))),
+    [],
+  );
 
   const published = posts.filter((p) => !p.excluded);
   const stats = {
     articles: published.length,
     topics: new Set(published.flatMap((p) => p.topics)).size,
     years: new Set(published.map((p) => yearOf(p.ts))).size,
+  };
+
+  const cancel = () => {
+    ai.cancel();
+    reset();
+    setStep(0);
   };
 
   return (
@@ -60,20 +81,35 @@ export function Wizard() {
         {step === 1 && (
           <AnalysisStep
             analysis={analysis.state}
-            onCancel={() => {
-              reset();
-              setStep(0);
-            }}
+            ai={ai.state}
+            onCancel={cancel}
+            onKey={(k, remember) => void ai.useOwnKey(k, remember)}
+            onRetry={ai.retry}
+            onSkip={ai.skip}
           />
         )}
         {step === 2 && (
           <ReviewStep
             posts={posts}
+            topics={topics}
             onToggle={toggle}
             onRename={rename}
+            onPostTopics={setPostTopics}
+            onRenameTopic={(slug, name) => setTopics((t) => renameTopic(t, slug, name))}
+            onMergeTopic={(from, into) => {
+              const r = mergeTopics(topics, posts, from, into);
+              setTopics(r.topics);
+              setPosts(r.posts);
+            }}
+            onDeleteTopic={(slug) => {
+              const r = deleteTopic(topics, posts, slug);
+              setTopics(r.topics);
+              setPosts(r.posts);
+            }}
+            onAddTopic={(name) => setTopics((t) => addTopic(t, name))}
             onNext={() => {
               if (!meta) return;
-              build.start(toSiteInput(meta, posts));
+              build.start(toSiteInput(meta, posts, topics));
               setStep(3);
             }}
           />
@@ -88,16 +124,15 @@ export function Wizard() {
               setStep(2);
             }}
             onReset={() => {
-              reset();
+              cancel();
               build.reset();
               setPosts([]);
+              setTopics([]);
               setMeta(null);
-              setStep(0);
             }}
           />
         )}
       </main>
-      <span hidden data-site={meta?.name} />
     </>
   );
 }

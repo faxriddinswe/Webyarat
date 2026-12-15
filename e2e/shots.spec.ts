@@ -2,7 +2,7 @@ import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "@playwright/test";
-import { generateZip, serveDir, unzipTo } from "./helpers";
+import { generateZip, skipAi, serveDir, unzipTo } from "./helpers";
 
 const OUT = process.env.SHOTS_DIR!;
 test.skip(!process.env.SHOTS_DIR, "manual screenshots only");
@@ -17,6 +17,7 @@ test("screenshots", async ({ page, browser }) => {
   await page.getByLabel("Muallif ismi").fill("B");
   await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: "Saytni yaratish" }).click();
+  await skipAi(page);
   await page.getByRole("heading", { name: "Natijani koʻrib chiqing" }).waitFor();
   await page.screenshot({ path: `${OUT}/gen-review.png` });
   const m = await browser.newContext({ viewport: { width: 360, height: 740 } });

@@ -1,6 +1,7 @@
 import { slugify, uniqueSlug } from "@/core/slug";
 import type { Post } from "@/core/types";
 import type { SiteInput, SitePost, SiteTopic } from "@/site/model";
+import type { TopicRef } from "@/ai/schemas";
 
 export interface SiteMetaInput {
   name: string;
@@ -13,12 +14,22 @@ export interface SiteMetaInput {
 export function toSiteInput(
   meta: SiteMetaInput,
   posts: Post[],
-  topics: SiteTopic[] = [],
+  topicRefs: TopicRef[] = [],
   buildId = Date.now().toString(36),
 ): SiteInput {
   const used = new Set<string>();
   const published = posts.filter((p) => !p.excluded).sort((a, b) => a.ts - b.ts);
-  const topicSet = new Set(topics.map((t) => t.slug));
+  // Final topic slugs come from (possibly renamed) names; unused topics are dropped.
+  const usedTopics = new Set(published.flatMap((p) => p.topics));
+  const topicSlugs = new Set<string>();
+  const slugOf = new Map<string, string>();
+  const topics: SiteTopic[] = [];
+  for (const t of topicRefs) {
+    if (!usedTopics.has(t.slug)) continue;
+    const slug = uniqueSlug(slugify(t.name, 50), topicSlugs);
+    slugOf.set(t.slug, slug);
+    topics.push({ slug, name: t.name, description: t.description });
+  }
   const sitePosts: SitePost[] = published.map((p) => ({
     id: p.id,
     slug: uniqueSlug(slugify(p.title), used),
@@ -28,7 +39,7 @@ export function toSiteInput(
     plainText: p.plainText,
     ts: p.ts,
     minutes: p.minutes,
-    topics: p.topics.filter((t) => topicSet.has(t)),
+    topics: p.topics.map((t) => slugOf.get(t)).filter((t): t is string => Boolean(t)),
     related: [],
   }));
   return {
