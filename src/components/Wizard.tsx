@@ -3,7 +3,9 @@
 import { useCallback, useState } from "react";
 import { yearOf } from "@/core/dates";
 import type { Post } from "@/core/types";
+import { toSiteInput, zipFileName } from "@/lib/site-input";
 import { useAnalysis } from "@/lib/useAnalysis";
+import { useBuild } from "@/lib/useBuild";
 import { AnalysisStep } from "./AnalysisStep";
 import { DoneStep } from "./DoneStep";
 import { Header } from "./Header";
@@ -19,6 +21,7 @@ export function Wizard() {
     setStep(2);
   });
   const { start, reset } = analysis;
+  const build = useBuild();
 
   const begin = useCallback(
     (m: SiteMeta) => {
@@ -64,14 +67,29 @@ export function Wizard() {
           />
         )}
         {step === 2 && (
-          <ReviewStep posts={posts} onToggle={toggle} onRename={rename} onNext={() => setStep(3)} />
+          <ReviewStep
+            posts={posts}
+            onToggle={toggle}
+            onRename={rename}
+            onNext={() => {
+              if (!meta) return;
+              build.start(toSiteInput(meta, posts));
+              setStep(3);
+            }}
+          />
         )}
         {step === 3 && (
           <DoneStep
             stats={stats}
-            onBack={() => setStep(2)}
+            build={build.state}
+            fileName={zipFileName(meta?.name ?? "sayt")}
+            onBack={() => {
+              build.reset();
+              setStep(2);
+            }}
             onReset={() => {
               reset();
+              build.reset();
               setPosts([]);
               setMeta(null);
               setStep(0);

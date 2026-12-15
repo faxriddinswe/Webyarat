@@ -19,6 +19,7 @@ export interface SiteMeta {
   name: string;
   author: string;
   description: string;
+  siteUrl: string;
 }
 
 export function UploadStep({ onStart }: { onStart: (m: SiteMeta) => void }) {
@@ -27,6 +28,7 @@ export function UploadStep({ onStart }: { onStart: (m: SiteMeta) => void }) {
   const [name, setName] = useState("");
   const [author, setAuthor] = useState("");
   const [desc, setDesc] = useState("");
+  const [siteUrl, setSiteUrl] = useState("");
   const [owner, setOwner] = useState(false);
   const [drag, setDrag] = useState(false);
   const ready = Boolean(file && name.trim() && author.trim() && owner);
@@ -99,6 +101,22 @@ export function UploadStep({ onStart }: { onStart: (m: SiteMeta) => void }) {
             />
             <span className="text-muted text-xs font-normal">bosh sahifada chiqadi</span>
           </label>
+          <details className="border-border bg-surface rounded-lg border p-3 text-sm">
+            <summary className="min-h-6 cursor-pointer font-medium">Qoʻshimcha sozlamalar</summary>
+            <label className="mt-3 grid gap-1.5 font-medium">
+              Sayt manzili (ixtiyoriy)
+              <input
+                className={inputCls}
+                value={siteUrl}
+                placeholder="https://aziz-rahimov.vercel.app"
+                inputMode="url"
+                onChange={(e) => setSiteUrl(e.target.value)}
+              />
+              <span className="text-muted text-xs font-normal">
+                Toʻldirsangiz sitemap.xml va canonical havolalar yaratiladi
+              </span>
+            </label>
+          </details>
           <label className="flex min-h-11 items-start gap-3 text-sm">
             <input
               type="checkbox"
@@ -121,6 +139,7 @@ export function UploadStep({ onStart }: { onStart: (m: SiteMeta) => void }) {
                   name: name.trim(),
                   author: author.trim(),
                   description: desc.trim(),
+                  siteUrl: siteUrl.trim(),
                 })
               }
               className="w-full md:w-auto"
