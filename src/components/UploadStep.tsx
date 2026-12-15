@@ -1,0 +1,139 @@
+"use client";
+
+import { FileJson, Lock } from "lucide-react";
+import { useRef, useState } from "react";
+import { Button, Card, StickyAction } from "./ui";
+
+const HOW_TO = [
+  "Telegram Desktop ilovasida kanalni oching",
+  "Yuqoridagi ⋮ tugmasini bosing",
+  "“Export chat history” ni tanlang: media belgilarini oling, format — JSON",
+  "Hosil boʻlgan result.json faylini shu yerga yuklang",
+];
+
+const inputCls =
+  "min-h-11 w-full rounded-lg border border-border bg-surface px-3 text-sm text-text placeholder:text-muted";
+
+export function UploadStep({ onStart }: { onStart: () => void }) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [file, setFile] = useState<File | null>(null);
+  const [name, setName] = useState("");
+  const [author, setAuthor] = useState("");
+  const [desc, setDesc] = useState("");
+  const [owner, setOwner] = useState(false);
+  const [drag, setDrag] = useState(false);
+  const ready = Boolean(file && name.trim() && author.trim() && owner);
+
+  return (
+    <div className="grid gap-8 lg:grid-cols-[1fr_360px]">
+      <div>
+        <h1 className="font-serif text-3xl leading-tight font-semibold md:text-4xl">
+          Telegram kanalingizni chiroyli saytga aylantiring
+        </h1>
+        <p className="text-text-2 mt-3 max-w-xl">
+          Kanalingizni eksport qiling, result.json faylini yuklang — bir necha daqiqada tayyor sayt
+          zip faylini oling.
+        </p>
+
+        <div
+          onDragOver={(e) => {
+            e.preventDefault();
+            setDrag(true);
+          }}
+          onDragLeave={() => setDrag(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setDrag(false);
+            const f = e.dataTransfer.files[0];
+            if (f) setFile(f);
+          }}
+          className={`mt-6 flex flex-col items-center gap-3 rounded-xl border-2 border-dashed p-8 text-center ${
+            drag ? "border-accent bg-accent-soft" : "border-border-dashed bg-surface"
+          }`}
+        >
+          <FileJson size={32} className="text-accent" aria-hidden />
+          <p className="font-medium">
+            {file ? file.name : "result.json faylini shu yerga tashlang"}
+          </p>
+          <Button variant="secondary" onClick={() => inputRef.current?.click()}>
+            Faylni tanlash
+          </Button>
+          <p className="text-muted text-xs">Faqat .json · rasm va boshqa fayllar kerak emas</p>
+          <input
+            ref={inputRef}
+            type="file"
+            accept=".json,application/json"
+            className="sr-only"
+            aria-label="result.json faylini tanlash"
+            onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+          />
+        </div>
+
+        <div className="mt-6 grid gap-4">
+          <label className="grid gap-1.5 text-sm font-medium">
+            Sayt nomi
+            <input className={inputCls} value={name} onChange={(e) => setName(e.target.value)} />
+          </label>
+          <label className="grid gap-1.5 text-sm font-medium">
+            Muallif ismi
+            <input
+              className={inputCls}
+              value={author}
+              onChange={(e) => setAuthor(e.target.value)}
+            />
+          </label>
+          <label className="grid gap-1.5 text-sm font-medium">
+            Qisqa tavsif
+            <textarea
+              rows={3}
+              className={`${inputCls} py-2`}
+              value={desc}
+              onChange={(e) => setDesc(e.target.value)}
+            />
+            <span className="text-muted text-xs font-normal">bosh sahifada chiqadi</span>
+          </label>
+          <label className="flex min-h-11 items-start gap-3 text-sm">
+            <input
+              type="checkbox"
+              checked={owner}
+              onChange={(e) => setOwner(e.target.checked)}
+              className="mt-0.5 size-5 accent-[var(--accent)]"
+            />
+            Bu kanal meniki yoki kanal egasidan ruxsatim bor
+          </label>
+        </div>
+
+        <div className="mt-6 pb-20 md:pb-0">
+          <StickyAction>
+            <Button disabled={!ready} onClick={onStart} className="w-full md:w-auto">
+              Saytni yaratish
+            </Button>
+          </StickyAction>
+        </div>
+      </div>
+
+      <aside className="grid content-start gap-4">
+        <Card>
+          <h2 className="font-serif text-lg font-semibold">result.json qanday olinadi</h2>
+          <ol className="text-text-2 mt-3 grid gap-3 text-sm">
+            {HOW_TO.map((t, i) => (
+              <li key={t} className="flex gap-3">
+                <span className="bg-accent-soft text-accent-soft-text flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold">
+                  {i + 1}
+                </span>
+                {t}
+              </li>
+            ))}
+          </ol>
+        </Card>
+        <Card className="text-text-2 flex gap-3 text-sm">
+          <Lock size={18} className="text-accent mt-0.5 shrink-0" aria-hidden />
+          <p>
+            Faylingiz kompyuteringizda qayta ishlanadi. Mavzularni ajratish uchun AI&apos;ga faqat
+            postlarning sarlavhasi va boshlanishi yuboriladi.
+          </p>
+        </Card>
+      </aside>
+    </div>
+  );
+}

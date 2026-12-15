@@ -1,0 +1,75 @@
+@import "tailwindcss";
+@import "@fontsource-variable/literata/index.css";
+@import "@fontsource-variable/inter/index.css";
+
+:root {
+  --bg: #f3f6fa;
+  --surface: #fafcfe;
+  --surface-2: #e7edf5;
+  --border: #d6dfea;
+  --border-dashed: #afc0d6;
+  --text: #1a2433;
+  --text-2: #3a4a60;
+  --muted: #5a6b82;
+  --accent: #2457c5;
+  --accent-soft: #e1ebfb;
+  --accent-soft-text: #1d47a3;
+  --on-accent: #ffffff;
+  --warn-bg: #fbebd9;
+  --warn-text: #8a4b12;
+}
+
+.dark {
+  --bg: #0f1724;
+  --surface: #162133;
+  --surface-2: #1e2b40;
+  --border: #2a3a52;
+  --border-dashed: #3e5274;
+  --text: #e4eaf3;
+  --text-2: #bfcadb;
+  --muted: #93a3ba;
+  --accent: #6ea8fe;
+  --accent-soft: #1c2f52;
+  --accent-soft-text: #a9c8ff;
+  --on-accent: #0f1724;
+  --warn-bg: #3a2e22;
+  --warn-text: #e9b98a;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-dashed: var(--border-dashed);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-soft-text: var(--accent-soft-text);
+  --color-on-accent: var(--on-accent);
+  --color-warn-bg: var(--warn-bg);
+  --color-warn-text: var(--warn-text);
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-serif: "Literata Variable", Georgia, serif;
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+body {
+  min-height: 100dvh;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

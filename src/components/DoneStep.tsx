@@ -1,0 +1,75 @@
+import { CheckCircle2, Download } from "lucide-react";
+import { Button, Card } from "./ui";
+
+const DEPLOY = [
+  "Zip faylni yuklab oling",
+  "vercel.com/drop sahifasini oching",
+  "Zipni tashlang, loyiha nomini yozing va Deploy tugmasini bosing",
+  "Havolani ulashing, keyinroq oʻz domeningizni ulang",
+];
+const INCLUDES = [
+  "Bosh sahifa, maqolalar, mavzular, yillar",
+  "Bilimlar xaritasi va qidiruv",
+  "Yorugʻ / qorongʻi mavzu, shrift oʻlchami",
+  "Oʻxshash maqolalar",
+  "Ilova sifatida oʻrnatish va oflayn oʻqish",
+];
+
+export function DoneStep({ onBack, onReset }: { onBack: () => void; onReset: () => void }) {
+  return (
+    <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
+      <div>
+        <CheckCircle2 size={44} className="text-accent" aria-hidden />
+        <h1 className="mt-3 font-serif text-3xl font-semibold">Saytingiz tayyor</h1>
+        <div className="mt-6 grid grid-cols-3 gap-3">
+          {[
+            ["128", "maqola"],
+            ["9", "mavzu"],
+            ["7", "yil"],
+          ].map(([n, l]) => (
+            <Card key={l} className="text-center">
+              <div className="font-serif text-3xl font-semibold">{n}</div>
+              <div className="text-muted text-sm">{l}</div>
+            </Card>
+          ))}
+        </div>
+        <Button className="mt-6 w-full py-4 md:w-auto">
+          <Download size={18} /> Zip faylni yuklab olish
+        </Button>
+        <p className="text-muted mt-2 text-sm">sayt-nomi-sayt.zip</p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Button variant="secondary" onClick={onBack}>
+            Orqaga, tahrirlash
+          </Button>
+          <Button variant="secondary" onClick={onReset}>
+            Yangi sayt yasash
+          </Button>
+        </div>
+      </div>
+      <aside className="grid content-start gap-4">
+        <Card>
+          <h2 className="font-serif text-lg font-semibold">Internetga joylash · 2 daqiqa</h2>
+          <ol className="text-text-2 mt-3 grid gap-2 text-sm">
+            {DEPLOY.map((t, i) => (
+              <li key={t}>
+                {i + 1}. {t}
+              </li>
+            ))}
+          </ol>
+        </Card>
+        <Card>
+          <h2 className="font-medium">Saytda nimalar bor</h2>
+          <ul className="text-text-2 mt-2 grid list-disc gap-1 pl-5 text-sm">
+            {INCLUDES.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </Card>
+        <Card className="text-text-2 text-sm">
+          Kanalga yangi postlar qoʻshilganda yangi result.json bilan saytni qayta yasang va yangi
+          zipni Vercel&apos;ga yuklang.
+        </Card>
+      </aside>
+    </div>
+  );
+}
