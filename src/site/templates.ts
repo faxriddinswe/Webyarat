@@ -343,3 +343,13 @@ export function mapPage(ctx: Ctx): string {
     extraScripts: ["/assets/graph.js"],
   });
 }
+
+export function offlinePage(ctx: Ctx): string {
+  return layout(ctx, {
+    title: "Oflayn",
+    description: "Internet aloqasi yoʻq",
+    path: "/offline.html",
+    noindex: true,
+    body: `<h1>Siz oflayn rejimdasiz</h1><p class="lead">Bu sahifa hali yuklab olinmagan. Avval ochilgan maqolalarni internetsiz ham oʻqishingiz mumkin.</p><p><a class="more" href="/">Bosh sahifa</a></p>`,
+  });
+}

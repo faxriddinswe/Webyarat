@@ -142,3 +142,6 @@ a.card:hover{border-color:var(--accent)}
 .map-chips .chip{cursor:pointer;font-family:var(--sans);color:var(--text)}
 .map-chips .chip[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent-soft-text);border-color:transparent}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:var(--muted)}
+@media (max-width:767px){
+  .ios-hint:not([hidden]){position:absolute;top:64px;left:0;right:0;padding:8px 16px;background:var(--accent-soft);color:var(--accent-soft-text);text-align:center;font-size:13px}
+}

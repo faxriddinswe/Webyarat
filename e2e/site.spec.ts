@@ -30,6 +30,26 @@ test("generate zip → unzip → serve → site works", async ({ page, browser }
     "robots.txt",
   ])
     expect(names, f).toContain(f);
+  for (const [icon, size] of [
+    ["icons/icon-192.png", 192],
+    ["icons/icon-512.png", 512],
+    ["icons/maskable-512.png", 512],
+    ["icons/apple-touch-icon.png", 180],
+  ] as const) {
+    const png = files[icon]!;
+    expect(png, icon).toBeTruthy();
+    expect(Array.from(png.slice(0, 4))).toEqual([0x89, 0x50, 0x4e, 0x47]);
+    const view = new DataView(png.buffer, png.byteOffset);
+    expect([view.getUint32(16), view.getUint32(20)], icon).toEqual([size, size]);
+  }
+  for (const f of [
+    "sw.js",
+    "manifest.webmanifest",
+    "offline.html",
+    "xarita/index.html",
+    "data/graph.json",
+  ])
+    expect(names, f).toContain(f);
   const articles = names.filter((n) => /^maqola\/[^/]+\/index\.html$/.test(n));
   expect(articles.length).toBeGreaterThan(300);
   expect(names.filter((n) => /^maqolalar(\/\d+)?\/index\.html$/.test(n)).length).toBe(
@@ -83,6 +103,18 @@ test("generate zip → unzip → serve → site works", async ({ page, browser }
     expect(await mp.evaluate(() => document.documentElement.scrollWidth <= 360)).toBe(true);
     await mp.locator("#menu").click();
     await expect(mp.locator("#sidebar")).toBeInViewport();
+    // installable + service worker registered
+    await p.goto("http://localhost:3201/");
+    await p.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+    const cdp = await ctx.newCDPSession(p);
+    await cdp.send("Page.enable");
+    const { installabilityErrors } = (await cdp.send("Page.getInstallabilityErrors")) as {
+      installabilityErrors: { errorId: string }[];
+    };
+    // Playwright contexts are incognito, which is the only acceptable blocker.
+    expect(
+      installabilityErrors.map((e) => e.errorId).filter((id) => id !== "in-incognito"),
+    ).toEqual([]);
     expect(errors).toEqual([]);
   } finally {
     srv.close();

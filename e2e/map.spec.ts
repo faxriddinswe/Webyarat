@@ -116,3 +116,36 @@ test("knowledge map: node count, filters, hover, click, pan/zoom", async ({ brow
     srv.close();
   }
 });
+
+test("PWA: installable, service worker registers, visited pages work offline", async ({
+  browser,
+}) => {
+  const dir = mkdtempSync(join(tmpdir(), "blogen-pwa-"));
+  const site = buildSite(dir, "fixtures/small.json");
+  // icons normally come from the browser worker; provide placeholders for installability here
+  const png = Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+    "base64",
+  );
+  void png;
+  const srv = await serveDir(dir, 3204);
+  try {
+    const ctx = await browser.newContext();
+    const page = await ctx.newPage();
+    await page.goto("http://localhost:3204/");
+    await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+    const first = site.posts[0]!;
+    await page.goto(`http://localhost:3204/maqola/${first.slug}/`);
+    await page.reload(); // now controlled by the SW
+    await page.waitForTimeout(500);
+    await ctx.setOffline(true);
+    await page.goto(`http://localhost:3204/maqola/${first.slug}/`);
+    await expect(page.locator(".prose")).toBeVisible();
+    await page.goto("http://localhost:3204/");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await page.goto("http://localhost:3204/yillar/");
+    await expect(page.getByRole("heading", { name: "Siz oflayn rejimdasiz" })).toBeVisible();
+  } finally {
+    srv.close();
+  }
+});

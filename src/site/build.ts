@@ -1,12 +1,14 @@
 import { formatUzDate, yearOf } from "@/core/dates";
 import { esc } from "./escape";
 import { PAGE_SIZE, type SiteInput } from "./model";
+import { serviceWorkerSource } from "./sw";
 import {
   articlePage,
   articlesPage,
   homePage,
   makeCtx,
   mapPage,
+  offlinePage,
   notFoundPage,
   searchPage,
   topicPage,
@@ -94,6 +96,39 @@ export function buildSiteFiles(site: SiteInput): SiteFiles {
   );
 
   files["favicon.svg"] = faviconSvg(site.author);
+  files["offline.html"] = offlinePage(ctx);
+  files["manifest.webmanifest"] = JSON.stringify(
+    {
+      name: site.name,
+      short_name: site.author.length > 14 ? site.author.slice(0, 14).trim() : site.author,
+      description: site.description || `${site.author} maqolalari arxivi`,
+      lang: "uz",
+      start_url: "/",
+      scope: "/",
+      display: "standalone",
+      background_color: "#F6F1E7",
+      theme_color: "#F6F1E7",
+      icons: [
+        { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+        { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+        {
+          src: "/icons/maskable-512.png",
+          sizes: "512x512",
+          type: "image/png",
+          purpose: "maskable",
+        },
+      ],
+    },
+    null,
+    2,
+  );
+  files["sw.js"] = serviceWorkerSource(site.buildId, [
+    "/",
+    "/offline.html",
+    "/favicon.svg",
+    "/manifest.webmanifest",
+    ...STATIC_ASSETS.filter((a) => !a.endsWith(".txt")).map((a) => "/" + a),
+  ]);
 
   const base = site.siteUrl?.replace(/\/$/, "");
   files["robots.txt"] = `User-agent: *\nAllow: /\n${base ? `Sitemap: ${base}/sitemap.xml\n` : ""}`;
