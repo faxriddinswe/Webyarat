@@ -15,7 +15,15 @@ const INCLUDES = [
   "Ilova sifatida oʻrnatish va oflayn oʻqish",
 ];
 
-export function DoneStep({ onBack, onReset }: { onBack: () => void; onReset: () => void }) {
+export function DoneStep({
+  stats,
+  onBack,
+  onReset,
+}: {
+  stats: { articles: number; topics: number; years: number };
+  onBack: () => void;
+  onReset: () => void;
+}) {
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
       <div>
@@ -23,9 +31,9 @@ export function DoneStep({ onBack, onReset }: { onBack: () => void; onReset: () 
         <h1 className="mt-3 font-serif text-3xl font-semibold">Saytingiz tayyor</h1>
         <div className="mt-6 grid grid-cols-3 gap-3">
           {[
-            ["128", "maqola"],
-            ["9", "mavzu"],
-            ["7", "yil"],
+            [String(stats.articles), "maqola"],
+            [String(stats.topics), "mavzu"],
+            [String(stats.years), "yil"],
           ].map(([n, l]) => (
             <Card key={l} className="text-center">
               <div className="font-serif text-3xl font-semibold">{n}</div>

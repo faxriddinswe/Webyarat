@@ -14,7 +14,14 @@ const HOW_TO = [
 const inputCls =
   "min-h-11 w-full rounded-lg border border-border bg-surface px-3 text-sm text-text placeholder:text-muted";
 
-export function UploadStep({ onStart }: { onStart: () => void }) {
+export interface SiteMeta {
+  file: File;
+  name: string;
+  author: string;
+  description: string;
+}
+
+export function UploadStep({ onStart }: { onStart: (m: SiteMeta) => void }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
   const [name, setName] = useState("");
@@ -105,7 +112,19 @@ export function UploadStep({ onStart }: { onStart: () => void }) {
 
         <div className="mt-6 pb-20 md:pb-0">
           <StickyAction>
-            <Button disabled={!ready} onClick={onStart} className="w-full md:w-auto">
+            <Button
+              disabled={!ready}
+              onClick={() =>
+                file &&
+                onStart({
+                  file,
+                  name: name.trim(),
+                  author: author.trim(),
+                  description: desc.trim(),
+                })
+              }
+              className="w-full md:w-auto"
+            >
               Saytni yaratish
             </Button>
           </StickyAction>

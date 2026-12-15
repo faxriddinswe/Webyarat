@@ -1,112 +1,128 @@
 "use client";
 
 import { Search, X } from "lucide-react";
-import { useState } from "react";
-import { MOCK_EXCLUDED, MOCK_PUBLISHED, MOCK_TOPICS, type MockPost } from "@/lib/mock";
-import { Button, Card, Pill, StickyAction } from "./ui";
+import { useMemo, useState } from "react";
+import { formatUzDate } from "@/core/dates";
+import { EXCLUDE_LABELS, type Post } from "@/core/types";
+import { Button, Pill, StickyAction } from "./ui";
 
-export function ReviewStep({ onNext }: { onNext: () => void }) {
+const PAGE = 100;
+
+export function ReviewStep({
+  posts,
+  onToggle,
+  onRename,
+  onNext,
+}: {
+  posts: Post[];
+  onToggle: (id: number) => void;
+  onRename: (id: number, title: string) => void;
+  onNext: () => void;
+}) {
   const [tab, setTab] = useState<"pub" | "exc">("pub");
   const [q, setQ] = useState("");
-  const [open, setOpen] = useState<MockPost | null>(null);
-  const list = (tab === "pub" ? MOCK_PUBLISHED : MOCK_EXCLUDED).filter((p) =>
-    `${p.title} ${p.excerpt}`.toLowerCase().includes(q.toLowerCase()),
+  const [limit, setLimit] = useState(PAGE);
+  const [openId, setOpenId] = useState<number | null>(null);
+
+  const { pub, exc } = useMemo(() => {
+    const sorted = [...posts].sort((a, b) => b.ts - a.ts);
+    return { pub: sorted.filter((p) => !p.excluded), exc: sorted.filter((p) => p.excluded) };
+  }, [posts]);
+
+  const needle = q.trim().toLowerCase();
+  const list = (tab === "pub" ? pub : exc).filter(
+    (p) => !needle || `${p.title} ${p.plainText}`.toLowerCase().includes(needle),
   );
+  const open = posts.find((p) => p.id === openId) ?? null;
 
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="font-serif text-3xl font-semibold">Natijani koʻrib chiqing</h1>
         <StickyAction>
-          <Button onClick={onNext} className="w-full md:w-auto">
+          <Button onClick={onNext} disabled={pub.length === 0} className="w-full md:w-auto">
             Saytni yasash
           </Button>
         </StickyAction>
       </div>
 
-      <div className="mt-6 grid gap-6 pb-20 md:pb-0 lg:grid-cols-[260px_1fr]">
-        <Card className="h-fit">
-          <h2 className="font-medium">Mavzular · {MOCK_TOPICS.length}</h2>
-          <ul className="mt-3 grid gap-1">
-            {MOCK_TOPICS.map((t) => (
-              <li
-                key={t.slug}
-                className="hover:bg-surface-2 flex min-h-11 items-center justify-between rounded-lg px-2 text-sm"
+      <div className="mt-6 pb-20 md:pb-0">
+        <div className="flex flex-wrap items-center gap-3">
+          <div role="tablist" className="bg-surface-2 inline-flex rounded-lg p-1 text-sm">
+            {(
+              [
+                ["pub", `Saytga chiqadi · ${pub.length}`],
+                ["exc", `Chiqarib tashlandi · ${exc.length}`],
+              ] as const
+            ).map(([k, label]) => (
+              <button
+                key={k}
+                role="tab"
+                aria-selected={tab === k}
+                onClick={() => {
+                  setTab(k);
+                  setLimit(PAGE);
+                }}
+                className={`min-h-9 rounded-md px-3 font-medium ${tab === k ? "bg-surface text-text" : "text-muted"}`}
               >
-                <span>{t.name}</span>
-                <span className="text-muted">{t.count}</span>
-              </li>
+                {label}
+              </button>
             ))}
-          </ul>
-          <Button variant="ghost" className="mt-2 w-full">
-            + Mavzu qoʻshish
-          </Button>
-        </Card>
-
-        <div>
-          <div className="flex flex-wrap items-center gap-3">
-            <div role="tablist" className="bg-surface-2 inline-flex rounded-lg p-1 text-sm">
-              {(
-                [
-                  ["pub", `Saytga chiqadi · ${MOCK_PUBLISHED.length}`],
-                  ["exc", `Chiqarib tashlandi · ${MOCK_EXCLUDED.length}`],
-                ] as const
-              ).map(([k, label]) => (
-                <button
-                  key={k}
-                  role="tab"
-                  aria-selected={tab === k}
-                  onClick={() => setTab(k)}
-                  className={`min-h-9 rounded-md px-3 font-medium ${tab === k ? "bg-surface text-text" : "text-muted"}`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-            <label className="relative min-w-48 flex-1">
-              <Search size={16} className="text-muted absolute top-3.5 left-3" aria-hidden />
-              <input
-                value={q}
-                onChange={(e) => setQ(e.target.value)}
-                placeholder="Qidirish"
-                aria-label="Qidirish"
-                className="border-border bg-surface min-h-11 w-full rounded-lg border pr-3 pl-9 text-sm"
-              />
-            </label>
           </div>
-
-          <ul className="mt-4 grid gap-2">
-            {list.map((p) => (
-              <li
-                key={p.id}
-                className="border-border bg-surface flex flex-wrap items-center gap-3 rounded-xl border p-4"
-              >
-                <button className="min-w-0 flex-1 text-left" onClick={() => setOpen(p)}>
-                  <span className="text-muted block text-xs">{p.date}</span>
-                  {tab === "pub" ? (
-                    <span className="block font-serif text-lg font-medium">{p.title}</span>
-                  ) : (
-                    <span className="text-text-2 block text-sm">{p.excerpt}</span>
-                  )}
-                  <span className="mt-1 flex flex-wrap gap-1.5">
-                    {tab === "pub" ? (
-                      p.topics.map((t) => <Pill key={t}>{t}</Pill>)
-                    ) : (
-                      <Pill warn>{p.reason}</Pill>
-                    )}
-                  </span>
-                </button>
-                <Button variant="secondary">{tab === "pub" ? "Chiqarish" : "Qaytarish"}</Button>
-              </li>
-            ))}
-          </ul>
+          <label className="relative min-w-48 flex-1">
+            <Search size={16} className="text-muted absolute top-3.5 left-3" aria-hidden />
+            <input
+              value={q}
+              onChange={(e) => {
+                setQ(e.target.value);
+                setLimit(PAGE);
+              }}
+              placeholder="Qidirish"
+              aria-label="Qidirish"
+              className="border-border bg-surface min-h-11 w-full rounded-lg border pr-3 pl-9 text-sm"
+            />
+          </label>
         </div>
+
+        <ul className="mt-4 grid gap-2">
+          {list.slice(0, limit).map((p) => (
+            <li
+              key={p.id}
+              className="border-border bg-surface flex flex-wrap items-center gap-3 rounded-xl border p-4"
+            >
+              <button className="min-w-0 flex-1 text-left" onClick={() => setOpenId(p.id)}>
+                <span className="text-muted block text-xs">{formatUzDate(p.ts)}</span>
+                {tab === "pub" ? (
+                  <span className="block font-serif text-lg font-medium">{p.title}</span>
+                ) : (
+                  <span className="text-text-2 line-clamp-2 block text-sm">{p.plainText}</span>
+                )}
+                {p.excluded && (
+                  <span className="mt-1 flex">
+                    <Pill warn>{EXCLUDE_LABELS[p.excluded]}</Pill>
+                  </span>
+                )}
+              </button>
+              <Button variant="secondary" onClick={() => onToggle(p.id)}>
+                {tab === "pub" ? "Chiqarish" : "Qaytarish"}
+              </Button>
+            </li>
+          ))}
+          {list.length === 0 && (
+            <li className="text-muted p-6 text-center">Hech narsa topilmadi</li>
+          )}
+        </ul>
+        {list.length > limit && (
+          <Button variant="ghost" className="mt-3 w-full" onClick={() => setLimit(limit + PAGE)}>
+            Yana koʻrsatish ({list.length - limit})
+          </Button>
+        )}
       </div>
 
       {open && (
         <div
           className="fixed inset-0 z-30 flex justify-end bg-black/40"
-          onClick={() => setOpen(null)}
+          onClick={() => setOpenId(null)}
         >
           <aside
             role="dialog"
@@ -115,11 +131,11 @@ export function ReviewStep({ onNext }: { onNext: () => void }) {
             className="border-border bg-surface h-full w-full max-w-md overflow-y-auto border-l p-5"
           >
             <div className="flex items-center justify-between">
-              <h2 className="font-medium">Postni tahrirlash</h2>
+              <h2 className="font-medium">{formatUzDate(open.ts)}</h2>
               <button
                 aria-label="Yopish"
                 className="flex size-11 items-center justify-center"
-                onClick={() => setOpen(null)}
+                onClick={() => setOpenId(null)}
               >
                 <X size={20} />
               </button>
@@ -127,11 +143,12 @@ export function ReviewStep({ onNext }: { onNext: () => void }) {
             <label className="mt-4 grid gap-1.5 text-sm font-medium">
               Sarlavha
               <input
-                defaultValue={open.title}
+                value={open.title}
+                onChange={(e) => onRename(open.id, e.target.value)}
                 className="border-border bg-bg min-h-11 rounded-lg border px-3"
               />
             </label>
-            <p className="text-text-2 mt-4 text-sm">{open.excerpt}</p>
+            <p className="text-text-2 mt-4 text-sm whitespace-pre-wrap">{open.plainText}</p>
           </aside>
         </div>
       )}

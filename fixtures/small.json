@@ -1,0 +1,587 @@
+{
+ "name": "Sinov kanali",
+ "type": "public_channel",
+ "id": 1234567890,
+ "messages": [
+  {
+   "id": 1,
+   "type": "service",
+   "date": "2019-01-01T10:00:00",
+   "action": "create_channel",
+   "title": "Sinov kanali"
+  },
+  {
+   "id": 2,
+   "type": "message",
+   "date": "2019-01-05T00:01:13",
+   "date_unixtime": "1546646473",
+   "text": "Kanal yangi manzilga koʻchdi, yangilanishlarni kuzating.",
+   "text_entities": []
+  },
+  {
+   "id": 3,
+   "type": "message",
+   "date": "2019-04-11T16:38:05",
+   "date_unixtime": "1555000685",
+   "text": "Dars tayyorlashda vaqtni tejash\n\nImtihondan oldingi tun uxlamaslik natijani yomonlashtiradi. Imtihondan oldingi tun uxlamaslik natijani yomonlashtiradi. Dars jadvalini oldindan tuzgan oʻquvchi ortiqcha stressdan qutuladi. Oʻqish odati kuchdan emas, tizimdan boshlanadi. Maktab va universitet oʻrtasidagi farq mustaqil oʻrganishda koʻrinadi.",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Dars tayyorlashda vaqtni tejash\n\nImtihondan oldingi tun uxlamaslik natijani yomonlashtiradi. Imtihondan oldingi tun uxlamaslik natijani yomonlashtiradi. Dars jadvalini oldindan tuzgan oʻquvchi ortiqcha stressdan qutuladi. Oʻqish odati kuchdan emas, tizimdan boshlanadi. Maktab va universitet oʻrtasidagi farq mustaqil oʻrganishda koʻrinadi."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "type": "message",
+   "date": "2019-07-17T08:27:37",
+   "date_unixtime": "1563352057",
+   "text": "Bir yil ichida oʻrgangan uch saboq\n\nMinnatdorlik his qilish hayotga boshqacha qarashga olib keladi. Minnatdorlik his qilish hayotga boshqacha qarashga olib keladi. Xato qilishdan qoʻrqmaslik oʻsishning bir sharti. Kechikish koʻpincha irodasizlikdan emas, rejasizlikdan kelib chiqadi. Doʻstlar bilan suhbat kayfiyatni koʻtaradigan oddiy davo.",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Bir yil ichida oʻrgangan uch saboq\n\nMinnatdorlik his qilish hayotga boshqacha qarashga olib keladi. Minnatdorlik his qilish hayotga boshqacha qarashga olib keladi. Xato qilishdan qoʻrqmaslik oʻsishning bir sharti. Kechikish koʻpincha irodasizlikdan emas, rejasizlikdan kelib chiqadi. Doʻstlar bilan suhbat kayfiyatni koʻtaradigan oddiy davo."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "type": "message",
+   "date": "2019-10-22T00:09:19",
+   "date_unixtime": "1571702959",
+   "text": "Roʻyxatdan oʻting va bepul darsga qatnashing: https://t.me/example_course @admin_support 99 000 soʻm",
+   "text_entities": []
+  },
+  {
+   "id": 6,
+   "type": "message",
+   "date": "2020-01-26T16:18:41",
+   "date_unixtime": "1580055521",
+   "text": "Kanal yangi manzilga koʻchdi, yangilanishlarni kuzating.",
+   "text_entities": []
+  },
+  {
+   "id": 7,
+   "type": "message",
+   "date": "2020-05-02T08:17:30",
+   "date_unixtime": "1588407450",
+   "text": "Har kuni kechqurun bir kunni sarhisob qilish foydali odat. Kechikish koʻpincha irodasizlikdan emas, rejasizlikdan kelib chiqadi. Kechikish koʻpincha irodasizlikdan emas, rejasizlikdan kelib chiqadi.",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Har kuni kechqurun bir kunni sarhisob qilish foydali odat. Kechikish koʻpincha irodasizlikdan emas, rejasizlikdan kelib chiqadi. Kechikish koʻpincha irodasizlikdan emas, rejasizlikdan kelib chiqadi."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "type": "message",
+   "date": "2020-08-07T00:39:25",
+   "date_unixtime": "1596760765",
+   "text": "Xotirani mustahkamlashning oddiy usullari\n\nDars jadvalini oldindan tuzgan oʻquvchi ortiqcha stressdan qutuladi. Oʻqituvchi savol berganda, javobni oʻylab koʻrish uchun vaqt qoldirgan maʼqul. Maktab va universitet oʻrtasidagi farq mustaqil oʻrganishda koʻrinadi. Takrorlash xotirani mustahkamlaydigan eng samarali usul hisoblanadi. Maktab va universitet oʻrtasidagi farq mustaqil oʻrganishda koʻrinadi. Imtihondan oldingi tun uxlamaslik natijani yomonlashtiradi. Dars jadvalini oldindan tuzgan oʻquvchi ortiqcha stressdan qutuladi.\n\n#talim",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Xotirani mustahkamlashning oddiy usullari\n\nDars jadvalini oldindan tuzgan oʻquvchi ortiqcha stressdan qutuladi. Oʻqituvchi savol berganda, javobni oʻylab koʻrish uchun vaqt qoldirgan maʼqul. Maktab va universitet oʻrtasidagi farq mustaqil oʻrganishda koʻrinadi. Takrorlash xotirani mustahkamlaydigan eng samarali usul hisoblanadi. Maktab va universitet oʻrtasidagi farq mustaqil oʻrganishda koʻrinadi. Imtihondan oldingi tun uxlamaslik natijani yomonlashtiradi. Dars jadvalini oldindan tuzgan oʻquvchi ortiqcha stressdan qutuladi.\n\n#talim"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "type": "message",
+   "date": "2020-11-11T16:40:18",
+   "date_unixtime": "1605112818",
+   "text": "Bir yil ichida oʻrgangan uch saboq\n\nMinnatdorlik his qilish hayotga boshqacha qarashga olib keladi. Har kuni kechqurun bir kunni sarhisob qilish foydali odat. Vaqt qadrini odamlar odatda yoʻqotgandan keyin tushunadi. Xato qilishdan qoʻrqmaslik oʻsishning bir sharti.",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Bir yil ichida oʻrgangan uch saboq\n\nMinnatdorlik his qilish hayotga boshqacha qarashga olib keladi. Har kuni kechqurun bir kunni sarhisob qilish foydali odat. Vaqt qadrini odamlar odatda yoʻqotgandan keyin tushunadi. Xato qilishdan qoʻrqmaslik oʻsishning bir sharti."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "type": "message",
+   "date": "2021-02-16T08:47:47",
+   "date_unixtime": "1613465267",
+   "text": [
+    {
+     "type": "bold",
+     "text": "Dars tayyorlashda vaqtni tejash"
+    },
+    "\n\n",
+    "Dars jadvalini oldindan tuzgan oʻquvchi ortiqcha stressdan qutuladi. ",
+    {
+     "type": "italic",
+     "text": "Maktab va universitet oʻrtasidagi farq mustaqil oʻrganishda koʻrinadi."
+    },
+    " ",
+    {
+     "type": "text_link",
+     "text": "Batafsil",
+     "href": "https://example.com/talim"
+    },
+    "\n\n",
+    {
+     "type": "hashtag",
+     "text": "#talim"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Dars tayyorlashda vaqtni tejash\n\nDars jadvalini oldindan tuzgan oʻquvchi ortiqcha stressdan qutuladi. Maktab va universitet oʻrtasidagi farq mustaqil oʻrganishda koʻrinadi. Batafsil\n\n#talim"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "type": "message",
+   "date": "2021-05-24T00:22:18",
+   "date_unixtime": "1621815738",
+   "text": "Poyezdda sayohat qilishning afzalliklari\n\nMehmonxona oʻrniga oilaviy uyda qolish sayohatni yanada jonli qiladi. Poyezd oynasidan manzara tomosha qilish dam olishning bir turi. Mehmonxona oʻrniga oilaviy uyda qolish sayohatni yanada jonli qiladi. Tog'ga chiqishdan oldin ob-havo bashoratini tekshirish shart. Sayohat byudjetini oldindan rejalashtirish kutilmagan xarajatlardan saqlaydi.",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Poyezdda sayohat qilishning afzalliklari\n\nMehmonxona oʻrniga oilaviy uyda qolish sayohatni yanada jonli qiladi. Poyezd oynasidan manzara tomosha qilish dam olishning bir turi. Mehmonxona oʻrniga oilaviy uyda qolish sayohatni yanada jonli qiladi. Tog'ga chiqishdan oldin ob-havo bashoratini tekshirish shart. Sayohat byudjetini oldindan rejalashtirish kutilmagan xarajatlardan saqlaydi."
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "type": "message",
+   "date": "2021-08-28T16:36:39",
+   "date_unixtime": "1630168599",
+   "forwarded_from": "Boshqa kanal",
+   "text": "Boshqa kanaldan koʻchirilgan uzun maqola matni, u bizning kanalimizga tegishli emas.",
+   "text_entities": []
+  },
+  {
+   "id": 13,
+   "type": "message",
+   "date": "2021-12-03T08:34:43",
+   "date_unixtime": "1638520483",
+   "text": [
+    {
+     "type": "bold",
+     "text": "Nega koʻp odam kurslarni tugatmaydi"
+    },
+    "\n\n",
+    "Dars jadvalini oldindan tuzgan oʻquvchi ortiqcha stressdan qutuladi. ",
+    {
+     "type": "italic",
+     "text": "Maktab va universitet oʻrtasidagi farq mustaqil oʻrganishda koʻrinadi."
+    },
+    " ",
+    {
+     "type": "text_link",
+     "text": "Batafsil",
+     "href": "https://example.com/talim"
+    },
+    "\n\n",
+    {
+     "type": "hashtag",
+     "text": "#talim"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Nega koʻp odam kurslarni tugatmaydi\n\nDars jadvalini oldindan tuzgan oʻquvchi ortiqcha stressdan qutuladi. Maktab va universitet oʻrtasidagi farq mustaqil oʻrganishda koʻrinadi. Batafsil\n\n#talim"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "type": "message",
+   "date": "2022-03-10T00:23:31",
+   "date_unixtime": "1646871811",
+   "text": [
+    {
+     "type": "bold",
+     "text": "Yoʻlga chiqishdan oldin tekshiriladigan narsalar"
+    },
+    "\n\n",
+    "Sayohat byudjetini oldindan rejalashtirish kutilmagan xarajatlardan saqlaydi. ",
+    {
+     "type": "italic",
+     "text": "Sayohat byudjetini oldindan rejalashtirish kutilmagan xarajatlardan saqlaydi."
+    },
+    " ",
+    {
+     "type": "text_link",
+     "text": "Batafsil",
+     "href": "https://example.com/sayohat"
+    },
+    "\n\n",
+    {
+     "type": "hashtag",
+     "text": "#sayohat"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Yoʻlga chiqishdan oldin tekshiriladigan narsalar\n\nSayohat byudjetini oldindan rejalashtirish kutilmagan xarajatlardan saqlaydi. Sayohat byudjetini oldindan rejalashtirish kutilmagan xarajatlardan saqlaydi. Batafsil\n\n#sayohat"
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "type": "message",
+   "date": "2022-06-14T16:23:59",
+   "date_unixtime": "1655223839",
+   "text": [
+    {
+     "type": "bold",
+     "text": "Poyezdda sayohat qilishning afzalliklari"
+    },
+    "\n\n",
+    "Mehmonxona oʻrniga oilaviy uyda qolish sayohatni yanada jonli qiladi. ",
+    {
+     "type": "italic",
+     "text": "Samarqandda ertalabki soatlarda Registon maydoni tinch va yorugʻ boʻladi."
+    },
+    " ",
+    {
+     "type": "text_link",
+     "text": "Batafsil",
+     "href": "https://example.com/sayohat"
+    },
+    "\n\n",
+    {
+     "type": "hashtag",
+     "text": "#sayohat"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Poyezdda sayohat qilishning afzalliklari\n\nMehmonxona oʻrniga oilaviy uyda qolish sayohatni yanada jonli qiladi. Samarqandda ertalabki soatlarda Registon maydoni tinch va yorugʻ boʻladi. Batafsil\n\n#sayohat"
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "type": "message",
+   "date": "2022-09-19T08:18:16",
+   "date_unixtime": "1663575496",
+   "text": "Mehnat va dam olish muvozanati\n\nKatta oʻzgarish kichik, muntazam qadamlardan boshlanadi. Har kuni kechqurun bir kunni sarhisob qilish foydali odat. Xato qilishdan qoʻrqmaslik oʻsishning bir sharti. Kechikish koʻpincha irodasizlikdan emas, rejasizlikdan kelib chiqadi. Kechikish koʻpincha irodasizlikdan emas, rejasizlikdan kelib chiqadi. Minnatdorlik his qilish hayotga boshqacha qarashga olib keladi. Har kuni kechqurun bir kunni sarhisob qilish foydali odat.\n\n#hayot",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Mehnat va dam olish muvozanati\n\nKatta oʻzgarish kichik, muntazam qadamlardan boshlanadi. Har kuni kechqurun bir kunni sarhisob qilish foydali odat. Xato qilishdan qoʻrqmaslik oʻsishning bir sharti. Kechikish koʻpincha irodasizlikdan emas, rejasizlikdan kelib chiqadi. Kechikish koʻpincha irodasizlikdan emas, rejasizlikdan kelib chiqadi. Minnatdorlik his qilish hayotga boshqacha qarashga olib keladi. Har kuni kechqurun bir kunni sarhisob qilish foydali odat.\n\n#hayot"
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "type": "message",
+   "date": "2022-12-25T00:29:23",
+   "date_unixtime": "1671928163",
+   "text": "Telefonni muntazam yangilab turish xavfsizlik teshiklarini yopadi. Sunʼiy intellekt vositalari kundalik ishni tezlashtiradi, lekin tekshirishni talab qiladi. Brauzer kengaytmalarini ortiqcha oʻrnatish tezlikni pasaytiradi. Brauzer kengaytmalarini ortiqcha oʻrnatish tezlikni pasaytiradi. Telefonni muntazam yangilab turish xavfsizlik teshiklarini yopadi. Algoritm — masalani hal qilish uchun aniq qadamlar ketma-ketligi. Har bir xizmat uchun alohida parol ishlatish xavfsizlikning asosi.",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Telefonni muntazam yangilab turish xavfsizlik teshiklarini yopadi. Sunʼiy intellekt vositalari kundalik ishni tezlashtiradi, lekin tekshirishni talab qiladi. Brauzer kengaytmalarini ortiqcha oʻrnatish tezlikni pasaytiradi. Brauzer kengaytmalarini ortiqcha oʻrnatish tezlikni pasaytiradi. Telefonni muntazam yangilab turish xavfsizlik teshiklarini yopadi. Algoritm — masalani hal qilish uchun aniq qadamlar ketma-ketligi. Har bir xizmat uchun alohida parol ishlatish xavfsizlikning asosi."
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "type": "message",
+   "date": "2023-03-31T16:38:17",
+   "date_unixtime": "1680280697",
+   "text": "Dasturlashni qaysi tildan boshlash kerak\n\nDasturlashni oʻrganishda kichik loyiha qilish nazariyadan foydaliroq. Brauzer kengaytmalarini ortiqcha oʻrnatish tezlikni pasaytiradi. Sunʼiy intellekt vositalari kundalik ishni tezlashtiradi, lekin tekshirishni talab qiladi. Dasturlashni oʻrganishda kichik loyiha qilish nazariyadan foydaliroq. Har bir xizmat uchun alohida parol ishlatish xavfsizlikning asosi.\n\n#texnologiya",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Dasturlashni qaysi tildan boshlash kerak\n\nDasturlashni oʻrganishda kichik loyiha qilish nazariyadan foydaliroq. Brauzer kengaytmalarini ortiqcha oʻrnatish tezlikni pasaytiradi. Sunʼiy intellekt vositalari kundalik ishni tezlashtiradi, lekin tekshirishni talab qiladi. Dasturlashni oʻrganishda kichik loyiha qilish nazariyadan foydaliroq. Har bir xizmat uchun alohida parol ishlatish xavfsizlikning asosi.\n\n#texnologiya"
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "type": "message",
+   "date": "2023-07-06T08:52:24",
+   "date_unixtime": "1688633544",
+   "text": "Bir yil ichida oʻrgangan uch saboq\n\nKechikish koʻpincha irodasizlikdan emas, rejasizlikdan kelib chiqadi. Doʻstlar bilan suhbat kayfiyatni koʻtaradigan oddiy davo. Vaqt qadrini odamlar odatda yoʻqotgandan keyin tushunadi.",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Bir yil ichida oʻrgangan uch saboq\n\nKechikish koʻpincha irodasizlikdan emas, rejasizlikdan kelib chiqadi. Doʻstlar bilan suhbat kayfiyatni koʻtaradigan oddiy davo. Vaqt qadrini odamlar odatda yoʻqotgandan keyin tushunadi."
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "type": "message",
+   "date": "2023-10-11T00:13:17",
+   "date_unixtime": "1696983197",
+   "text": "Ertaga jonli efir boʻladi, kuzatib boring.",
+   "text_entities": []
+  },
+  {
+   "id": 21,
+   "type": "message",
+   "date": "2024-01-15T16:35:26",
+   "date_unixtime": "1705336526",
+   "text": [
+    {
+     "type": "bold",
+     "text": "Yoʻlga chiqishdan oldin tekshiriladigan narsalar"
+    },
+    "\n\n",
+    "Samarqandda ertalabki soatlarda Registon maydoni tinch va yorugʻ boʻladi. ",
+    {
+     "type": "italic",
+     "text": "Samarqandda ertalabki soatlarda Registon maydoni tinch va yorugʻ boʻladi."
+    },
+    " ",
+    {
+     "type": "text_link",
+     "text": "Batafsil",
+     "href": "https://example.com/sayohat"
+    },
+    "\n\n",
+    {
+     "type": "hashtag",
+     "text": "#sayohat"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Yoʻlga chiqishdan oldin tekshiriladigan narsalar\n\nSamarqandda ertalabki soatlarda Registon maydoni tinch va yorugʻ boʻladi. Samarqandda ertalabki soatlarda Registon maydoni tinch va yorugʻ boʻladi. Batafsil\n\n#sayohat"
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "type": "message",
+   "date": "2024-04-21T08:16:02",
+   "date_unixtime": "1713687362",
+   "text": "Kichik biznes uchun birinchi yuz kun\n\nHamkor bilan shartnomani yozma tuzish keyingi bahslarning oldini oladi. Hamkor bilan shartnomani yozma tuzish keyingi bahslarning oldini oladi. Daromad va foyda bir narsa emas, buni aniq ajratish kerak. Hamkor bilan shartnomani yozma tuzish keyingi bahslarning oldini oladi. Soliq hisobotini oxirgi kunga qoldirmaslik tinchlik beradi.\n\n#biznes",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Kichik biznes uchun birinchi yuz kun\n\nHamkor bilan shartnomani yozma tuzish keyingi bahslarning oldini oladi. Hamkor bilan shartnomani yozma tuzish keyingi bahslarning oldini oladi. Daromad va foyda bir narsa emas, buni aniq ajratish kerak. Hamkor bilan shartnomani yozma tuzish keyingi bahslarning oldini oladi. Soliq hisobotini oxirgi kunga qoldirmaslik tinchlik beradi.\n\n#biznes"
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "type": "message",
+   "date": "2024-07-27T00:52:03",
+   "date_unixtime": "1722041523",
+   "text": "Bulutli xotira: nimaga eʼtibor berish kerak\n\nTelefonni muntazam yangilab turish xavfsizlik teshiklarini yopadi. Har bir xizmat uchun alohida parol ishlatish xavfsizlikning asosi. Har bir xizmat uchun alohida parol ishlatish xavfsizlikning asosi. Brauzer kengaytmalarini ortiqcha oʻrnatish tezlikni pasaytiradi. Brauzer kengaytmalarini ortiqcha oʻrnatish tezlikni pasaytiradi.\n\n#texnologiya",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Bulutli xotira: nimaga eʼtibor berish kerak\n\nTelefonni muntazam yangilab turish xavfsizlik teshiklarini yopadi. Har bir xizmat uchun alohida parol ishlatish xavfsizlikning asosi. Har bir xizmat uchun alohida parol ishlatish xavfsizlikning asosi. Brauzer kengaytmalarini ortiqcha oʻrnatish tezlikni pasaytiradi. Brauzer kengaytmalarini ortiqcha oʻrnatish tezlikni pasaytiradi.\n\n#texnologiya"
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "type": "message",
+   "date": "2024-10-31T16:23:36",
+   "date_unixtime": "1730391816",
+   "text": [
+    {
+     "type": "bold",
+     "text": "Nega koʻp odam kurslarni tugatmaydi"
+    },
+    "\n\n",
+    "Yangi soʻzlarni gap ichida yodlash ularni uzoq saqlashga yordam beradi. ",
+    {
+     "type": "italic",
+     "text": "Maktab va universitet oʻrtasidagi farq mustaqil oʻrganishda koʻrinadi."
+    },
+    " ",
+    {
+     "type": "text_link",
+     "text": "Batafsil",
+     "href": "https://example.com/talim"
+    },
+    "\n\n",
+    {
+     "type": "hashtag",
+     "text": "#talim"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Nega koʻp odam kurslarni tugatmaydi\n\nYangi soʻzlarni gap ichida yodlash ularni uzoq saqlashga yordam beradi. Maktab va universitet oʻrtasidagi farq mustaqil oʻrganishda koʻrinadi. Batafsil\n\n#talim"
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "type": "message",
+   "date": "2025-02-05T08:31:12",
+   "date_unixtime": "1738744272",
+   "text": [
+    {
+     "type": "bold",
+     "text": "Uyqu sifatini yaxshilash uchun kichik odatlar"
+    },
+    "\n\n",
+    "Muntazam sayr qilish kayfiyatni koʻtaradi. ",
+    {
+     "type": "italic",
+     "text": "Ortiqcha shakar iste'mol qilish tishlarga ham taʼsir qiladi."
+    },
+    " ",
+    {
+     "type": "text_link",
+     "text": "Batafsil",
+     "href": "https://example.com/salomatlik"
+    },
+    "\n\n",
+    {
+     "type": "hashtag",
+     "text": "#salomatlik"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Uyqu sifatini yaxshilash uchun kichik odatlar\n\nMuntazam sayr qilish kayfiyatni koʻtaradi. Ortiqcha shakar iste'mol qilish tishlarga ham taʼsir qiladi. Batafsil\n\n#salomatlik"
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "type": "message",
+   "date": "2025-05-13T00:06:38",
+   "date_unixtime": "1747094798",
+   "text": "Ofisda ishlovchilar uchun mashqlar\n\nKun davomida kichik tanaffuslar bilan yurish bel ogʻrigʻini kamaytiradi. Chuqur nafas olish yurak urishini sekinlashtiradi. Shifokorga oʻz vaqtida murojaat qilish kasallikni oldini oladi. Ortiqcha shakar iste'mol qilish tishlarga ham taʼsir qiladi. Kun davomida kichik tanaffuslar bilan yurish bel ogʻrigʻini kamaytiradi. Kun davomida kichik tanaffuslar bilan yurish bel ogʻrigʻini kamaytiradi. Chuqur nafas olish yurak urishini sekinlashtiradi.",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Ofisda ishlovchilar uchun mashqlar\n\nKun davomida kichik tanaffuslar bilan yurish bel ogʻrigʻini kamaytiradi. Chuqur nafas olish yurak urishini sekinlashtiradi. Shifokorga oʻz vaqtida murojaat qilish kasallikni oldini oladi. Ortiqcha shakar iste'mol qilish tishlarga ham taʼsir qiladi. Kun davomida kichik tanaffuslar bilan yurish bel ogʻrigʻini kamaytiradi. Kun davomida kichik tanaffuslar bilan yurish bel ogʻrigʻini kamaytiradi. Chuqur nafas olish yurak urishini sekinlashtiradi."
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "type": "message",
+   "date": "2025-08-17T16:30:43",
+   "date_unixtime": "1755448243",
+   "text": "Nonushtani tashlab ketish koʻpchilikda kunning ikkinchi yarmida ochlikni oshiradi. Shifokorga oʻz vaqtida murojaat qilish kasallikni oldini oladi. Kun davomida kichik tanaffuslar bilan yurish bel ogʻrigʻini kamaytiradi. Muntazam sayr qilish kayfiyatni koʻtaradi.\n\n#salomatlik",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Nonushtani tashlab ketish koʻpchilikda kunning ikkinchi yarmida ochlikni oshiradi. Shifokorga oʻz vaqtida murojaat qilish kasallikni oldini oladi. Kun davomida kichik tanaffuslar bilan yurish bel ogʻrigʻini kamaytiradi. Muntazam sayr qilish kayfiyatni koʻtaradi.\n\n#salomatlik"
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "type": "message",
+   "date": "2025-11-22T08:19:33",
+   "date_unixtime": "1763799573",
+   "text": "Yangi kursga yozilganlarga 30% chegirma! Buyurtma uchun @sotuv_admin ga yozing. Obuna boʻling va promokod oling.",
+   "text_entities": []
+  },
+  {
+   "id": 29,
+   "type": "message",
+   "date": "2026-02-27T00:12:11",
+   "date_unixtime": "1772151131",
+   "text": [
+    {
+     "type": "bold",
+     "text": "Kichik biznes uchun birinchi yuz kun"
+    },
+    "\n\n",
+    "Soliq hisobotini oxirgi kunga qoldirmaslik tinchlik beradi. ",
+    {
+     "type": "italic",
+     "text": "Reklamaga sarflangan pul qaytishini hisoblab borish zarur."
+    },
+    " ",
+    {
+     "type": "text_link",
+     "text": "Batafsil",
+     "href": "https://example.com/biznes"
+    },
+    "\n\n",
+    {
+     "type": "hashtag",
+     "text": "#biznes"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Kichik biznes uchun birinchi yuz kun\n\nSoliq hisobotini oxirgi kunga qoldirmaslik tinchlik beradi. Reklamaga sarflangan pul qaytishini hisoblab borish zarur. Batafsil\n\n#biznes"
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "type": "message",
+   "date": "2026-06-03T16:36:31",
+   "date_unixtime": "1780504591",
+   "text": "Talaba har kuni yigirma daqiqa kitob oʻqisa, yil oxirida oʻnlab kitob tugatadi. Oʻqituvchi savol berganda, javobni oʻylab koʻrish uchun vaqt qoldirgan maʼqul. Imtihondan oldingi tun uxlamaslik natijani yomonlashtiradi.\n\n#talim",
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Talaba har kuni yigirma daqiqa kitob oʻqisa, yil oxirida oʻnlab kitob tugatadi. Oʻqituvchi savol berganda, javobni oʻylab koʻrish uchun vaqt qoldirgan maʼqul. Imtihondan oldingi tun uxlamaslik natijani yomonlashtiradi.\n\n#talim"
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "type": "message",
+   "date": "2026-09-08T08:50:43",
+   "date_unixtime": "1788857443",
+   "text": [
+    {
+     "type": "bold",
+     "text": "Parollarni xavfsiz saqlash usullari"
+    },
+    "\n\n",
+    "Sunʼiy intellekt vositalari kundalik ishni tezlashtiradi, lekin tekshirishni talab qiladi. ",
+    {
+     "type": "italic",
+     "text": "Telefonni muntazam yangilab turish xavfsizlik teshiklarini yopadi."
+    },
+    " ",
+    {
+     "type": "text_link",
+     "text": "Batafsil",
+     "href": "https://example.com/texnologiya"
+    },
+    "\n\n",
+    {
+     "type": "hashtag",
+     "text": "#texnologiya"
+    }
+   ],
+   "text_entities": [
+    {
+     "type": "plain",
+     "text": "Parollarni xavfsiz saqlash usullari\n\nSunʼiy intellekt vositalari kundalik ishni tezlashtiradi, lekin tekshirishni talab qiladi. Telefonni muntazam yangilab turish xavfsizlik teshiklarini yopadi. Batafsil\n\n#texnologiya"
+    }
+   ]
+  },
+  {
+   "id": 9000,
+   "type": "message",
+   "date": "2026-12-01T09:00:00",
+   "text": "Qisqa post",
+   "text_entities": []
+  },
+  {
+   "id": 9001,
+   "type": "message",
+   "date": "2026-12-02T09:00:00",
+   "text": "bugun ertalab shahar chetidagi kichik bogʻda sayr qildim va juda koʻp narsani oʻylab koʻrdim, bu haqda keyingi postda yozaman.",
+   "text_entities": []
+  }
+ ]
+}
