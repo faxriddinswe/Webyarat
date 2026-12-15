@@ -3,13 +3,14 @@
 import { Search, X } from "lucide-react";
 import type { TopicRef } from "@/ai/schemas";
 import { topicCounts } from "@/lib/topics";
-import { useMemo, useState } from "react";
+import { useVirtualizer } from "@tanstack/react-virtual";
+import { useMemo, useRef, useState } from "react";
 import { formatUzDate } from "@/core/dates";
 import { EXCLUDE_LABELS, type Post } from "@/core/types";
 import { TopicPanel } from "./TopicPanel";
 import { Button, Pill, StickyAction } from "./ui";
 
-const PAGE = 100;
+const ROW_H = 124;
 
 export function ReviewStep({
   posts,
@@ -36,7 +37,6 @@ export function ReviewStep({
 }) {
   const [tab, setTab] = useState<"pub" | "exc">("pub");
   const [q, setQ] = useState("");
-  const [limit, setLimit] = useState(PAGE);
   const [openId, setOpenId] = useState<number | null>(null);
 
   const { pub, exc } = useMemo(() => {
@@ -87,7 +87,6 @@ export function ReviewStep({
                   aria-selected={tab === k}
                   onClick={() => {
                     setTab(k);
-                    setLimit(PAGE);
                   }}
                   className={`min-h-9 rounded-md px-3 font-medium ${tab === k ? "bg-surface text-text" : "text-muted"}`}
                 >
@@ -101,7 +100,6 @@ export function ReviewStep({
                 value={q}
                 onChange={(e) => {
                   setQ(e.target.value);
-                  setLimit(PAGE);
                 }}
                 placeholder="Qidirish"
                 aria-label="Qidirish"
@@ -110,47 +108,14 @@ export function ReviewStep({
             </label>
           </div>
 
-          <ul className="mt-4 grid gap-2">
-            {list.slice(0, limit).map((p) => (
-              <li
-                key={p.id}
-                className="border-border bg-surface flex flex-wrap items-center gap-3 rounded-xl border p-4"
-              >
-                <button className="min-w-0 flex-1 text-left" onClick={() => setOpenId(p.id)}>
-                  <span className="text-muted block text-xs">{formatUzDate(p.ts)}</span>
-                  {tab === "pub" ? (
-                    <span className="block font-serif text-lg font-medium">{p.title}</span>
-                  ) : (
-                    <span className="text-text-2 line-clamp-2 block text-sm">{p.plainText}</span>
-                  )}
-                  {p.excluded ? (
-                    <span className="mt-1 flex">
-                      <Pill warn>{EXCLUDE_LABELS[p.excluded]}</Pill>
-                    </span>
-                  ) : (
-                    p.topics.length > 0 && (
-                      <span className="mt-1 flex flex-wrap gap-1.5">
-                        {p.topics.map((t) => (
-                          <Pill key={t}>{nameOf(t)}</Pill>
-                        ))}
-                      </span>
-                    )
-                  )}
-                </button>
-                <Button variant="secondary" onClick={() => onToggle(p.id)}>
-                  {tab === "pub" ? "Chiqarish" : "Qaytarish"}
-                </Button>
-              </li>
-            ))}
-            {list.length === 0 && (
-              <li className="text-muted p-6 text-center">Hech narsa topilmadi</li>
-            )}
-          </ul>
-          {list.length > limit && (
-            <Button variant="ghost" className="mt-3 w-full" onClick={() => setLimit(limit + PAGE)}>
-              Yana koʻrsatish ({list.length - limit})
-            </Button>
-          )}
+          <VirtualRows
+            key={`${tab}|${needle}`}
+            list={list}
+            tab={tab}
+            nameOf={nameOf}
+            onOpen={setOpenId}
+            onToggle={onToggle}
+          />
         </div>
       </div>
 
@@ -212,6 +177,81 @@ export function ReviewStep({
           </aside>
         </div>
       )}
+    </div>
+  );
+}
+
+function VirtualRows({
+  list,
+  tab,
+  nameOf,
+  onOpen,
+  onToggle,
+}: {
+  list: Post[];
+  tab: "pub" | "exc";
+  nameOf: (slug: string) => string;
+  onOpen: (id: number) => void;
+  onToggle: (id: number) => void;
+}) {
+  const parentRef = useRef<HTMLDivElement>(null);
+  // Only the visible rows are mounted, so thousands of posts stay fast.
+  // eslint-disable-next-line react-hooks/incompatible-library
+  const virt = useVirtualizer({
+    count: list.length,
+    getScrollElement: () => parentRef.current,
+    estimateSize: () => ROW_H,
+    overscan: 8,
+  });
+  if (list.length === 0) return <p className="text-muted p-6 text-center">Hech narsa topilmadi</p>;
+  return (
+    <div
+      ref={parentRef}
+      className="mt-4 h-[68dvh] overflow-auto"
+      role="list"
+      aria-label={tab === "pub" ? "Saytga chiqadigan maqolalar" : "Chiqarib tashlangan postlar"}
+    >
+      <div style={{ height: virt.getTotalSize(), position: "relative" }}>
+        {virt.getVirtualItems().map((vi) => {
+          const p = list[vi.index]!;
+          return (
+            <div
+              key={p.id}
+              role="listitem"
+              style={{
+                position: "absolute",
+                top: 0,
+                left: 0,
+                width: "100%",
+                height: ROW_H - 8,
+                transform: `translateY(${vi.start}px)`,
+              }}
+              className="border-border bg-surface flex items-center gap-3 overflow-hidden rounded-xl border p-4"
+            >
+              <button className="min-w-0 flex-1 text-left" onClick={() => onOpen(p.id)}>
+                <span className="text-muted block text-xs">{formatUzDate(p.ts)}</span>
+                {tab === "pub" ? (
+                  <span className="line-clamp-2 block font-serif text-lg leading-snug font-medium">
+                    {p.title}
+                  </span>
+                ) : (
+                  <span className="text-text-2 line-clamp-2 block text-sm">{p.plainText}</span>
+                )}
+                <span className="mt-1 flex max-h-6 flex-wrap gap-1.5 overflow-hidden">
+                  {p.excluded ? (
+                    <Pill warn>{EXCLUDE_LABELS[p.excluded]}</Pill>
+                  ) : (
+                    p.topics.map((t) => <Pill key={t}>{nameOf(t)}</Pill>)
+                  )}
+                </span>
+              </button>
+              <Button variant="secondary" onClick={() => onToggle(p.id)}>
+                {tab === "pub" ? "Chiqarish" : "Qaytarish"}
+              </Button>
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }

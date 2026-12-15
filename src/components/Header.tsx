@@ -27,7 +27,7 @@ function ThemeToggle() {
   );
 }
 
-export function Header({ step }: { step: number }) {
+export function Header({ step }: { step?: number }) {
   return (
     <header className="border-border bg-bg/90 sticky top-0 z-20 border-b backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
@@ -35,34 +35,40 @@ export function Header({ step }: { step: number }) {
           <Bookmark size={20} className="text-accent" fill="currentColor" aria-hidden />
           Blogen
         </Link>
-        <nav aria-label="Qadamlar" className="hidden md:block">
-          <ol className="flex items-center gap-2 text-sm">
-            {STEPS.map((s, i) => {
-              const done = i < step;
-              const active = i === step;
-              return (
-                <li
-                  key={s}
-                  className="flex items-center gap-2"
-                  aria-current={active ? "step" : undefined}
-                >
-                  <span
-                    className={`flex size-6 items-center justify-center rounded-full text-xs font-semibold ${
-                      active || done ? "bg-accent text-on-accent" : "bg-surface-2 text-muted"
-                    }`}
+        {step !== undefined && (
+          <nav aria-label="Qadamlar" className="hidden md:block">
+            <ol className="flex items-center gap-2 text-sm">
+              {STEPS.map((s, i) => {
+                const done = i < step;
+                const active = i === step;
+                return (
+                  <li
+                    key={s}
+                    className="flex items-center gap-2"
+                    aria-current={active ? "step" : undefined}
                   >
-                    {done ? <Check size={14} /> : i + 1}
-                  </span>
-                  <span className={active ? "text-text font-medium" : "text-muted"}>{s}</span>
-                  {i < STEPS.length - 1 && <span className="bg-border mx-1 h-px w-6" aria-hidden />}
-                </li>
-              );
-            })}
-          </ol>
-        </nav>
-        <span className="text-muted text-sm md:hidden" aria-label={`${step + 1} / 4 qadam`}>
-          {step + 1} / 4
-        </span>
+                    <span
+                      className={`flex size-6 items-center justify-center rounded-full text-xs font-semibold ${
+                        active || done ? "bg-accent text-on-accent" : "bg-surface-2 text-muted"
+                      }`}
+                    >
+                      {done ? <Check size={14} /> : i + 1}
+                    </span>
+                    <span className={active ? "text-text font-medium" : "text-muted"}>{s}</span>
+                    {i < STEPS.length - 1 && (
+                      <span className="bg-border mx-1 h-px w-6" aria-hidden />
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          </nav>
+        )}
+        {step !== undefined && (
+          <span className="text-muted text-sm md:hidden" aria-label={`${step + 1} / 4 qadam`}>
+            {step + 1} / 4
+          </span>
+        )}
         <ThemeToggle />
       </div>
     </header>

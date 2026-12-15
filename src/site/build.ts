@@ -88,7 +88,7 @@ export function buildSiteFiles(site: SiteInput): SiteFiles {
       slug: p.slug,
       title: p.title,
       excerpt: p.excerpt,
-      text: p.plainText.slice(0, 1200),
+      text: p.plainText.slice(0, 700),
       date: formatUzDate(p.ts),
       year: yearOf(p.ts),
       topics: p.topics.map((s) => ctx.topicBySlug.get(s)?.name ?? s),

@@ -9,13 +9,74 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var PALETTE = ["#2F6F6A", "#C2703D", "#5B7DB1", "#A5568F", "#7A9A3B", "#D1A33A", "#B8524F", "#4B8F9E", "#8B6BB8", "#6E8B74", "#C77D9B", "#8C7B5A"];
 
-  var nodes = [], edges = [], byId = {}, colors = {};
+  var nodes = [], edges = [], byId = {}, colors = {}, groups = [];
   var active = "";
   var w = 0, h = 0, dpr = 1;
   var view = { k: 1, x: 0, y: 0 };
   var userMoved = false;
-  var alpha = 1, running = false;
   var hover = null;
+  var settled = false;
+
+  /* Force layout runs in a Web Worker so the main thread only draws. */
+  function layoutWorker() {
+    var N, X, Y, VX, VY, CX, CY, EA, EB, EW, alpha = 1, parity = 0;
+    function cellKey(cx, cy) { return (cx + 32768) * 65536 + (cy + 32768); }
+    function tick() {
+      var cell = 36, grid = new Map(), i, j, k, list, key;
+      for (i = 0; i < N; i++) {
+        key = cellKey(Math.floor(X[i] / cell), Math.floor(Y[i] / cell));
+        list = grid.get(key);
+        if (list) list.push(i); else grid.set(key, [i]);
+      }
+      var half = N > 1500;
+      parity ^= 1;
+      for (i = 0; i < N; i++) {
+        if (half && (i & 1) !== parity) { VX[i] += (CX[i] - X[i]) * 0.012 * alpha; VY[i] += (CY[i] - Y[i]) * 0.012 * alpha; continue; }
+        var cx = Math.floor(X[i] / cell), cy = Math.floor(Y[i] / cell), boost = half ? 2 : 1;
+        for (var gx = -1; gx <= 1; gx++) for (var gy = -1; gy <= 1; gy++) {
+          list = grid.get(cellKey(cx + gx, cy + gy));
+          if (!list) continue;
+          for (k = 0; k < list.length; k++) {
+            j = list[k];
+            if (j === i) continue;
+            var dx = X[i] - X[j], dy = Y[i] - Y[j], d2 = dx * dx + dy * dy;
+            if (d2 > 1296) continue;
+            if (d2 < 0.01) { dx = Math.random() - 0.5; dy = Math.random() - 0.5; d2 = 0.25; }
+            var d = Math.sqrt(d2), f = (36 - d) / d * 0.35 * alpha * boost;
+            VX[i] += dx * f; VY[i] += dy * f;
+          }
+        }
+        VX[i] += (CX[i] - X[i]) * 0.012 * alpha; VY[i] += (CY[i] - Y[i]) * 0.012 * alpha;
+        VX[i] -= X[i] * 0.0012 * alpha; VY[i] -= Y[i] * 0.0012 * alpha;
+      }
+      for (i = 0; i < EA.length; i++) {
+        var a = EA[i], b = EB[i], ex = X[b] - X[a], ey = Y[b] - Y[a], ed = Math.sqrt(ex * ex + ey * ey) || 0.01;
+        var pull = (ed - 38) / ed * 0.03 * alpha * (0.5 + Math.min(1, EW[i] * 2));
+        VX[a] += ex * pull; VY[a] += ey * pull; VX[b] -= ex * pull; VY[b] -= ey * pull;
+      }
+      for (i = 0; i < N; i++) { VX[i] *= 0.82; VY[i] *= 0.82; X[i] += VX[i]; Y[i] += VY[i]; }
+      alpha *= 0.975;
+    }
+    function send(done) {
+      var p = new Float32Array(2 * N);
+      for (var i = 0; i < N; i++) { p[2 * i] = X[i]; p[2 * i + 1] = Y[i]; }
+      self.postMessage({ pos: p, done: done }, [p.buffer]);
+    }
+    self.onmessage = function (ev) {
+      var d = ev.data;
+      N = d.n; X = d.x; Y = d.y; CX = d.cx; CY = d.cy; EA = d.ea; EB = d.eb; EW = d.ew;
+      VX = new Float64Array(N); VY = new Float64Array(N);
+      if (d.sync) { while (alpha > 0.03) tick(); send(true); return; }
+      var last = 0;
+      (function step() {
+        var t0 = Date.now();
+        do { tick(); } while (alpha > 0.03 && Date.now() - t0 < 25);
+        var done = alpha <= 0.03;
+        if (done || Date.now() - last > 400) { send(done); last = Date.now(); }
+        if (!done) setTimeout(step, 0);
+      })();
+    };
+  }
 
   fetch("/data/graph.json").then(function (r) { return r.json(); }).then(init);
 
@@ -32,72 +93,55 @@
       var a = (i / T) * Math.PI * 2;
       centers[t.slug] = { x: Math.cos(a) * ringR, y: Math.sin(a) * ringR };
     });
+    var zero = { x: 0, y: 0 };
     nodes = data.nodes.map(function (n, i) {
-      var c = centers[n.topic] || { x: 0, y: 0 };
+      var c = centers[n.topic] || zero;
       var a = Math.random() * Math.PI * 2, r = Math.random() * ringR * 0.5 + 5;
       var node = {
         id: n.id, title: n.title, slug: n.slug, topic: n.topic,
         r: 3 + Math.min(5, Math.sqrt(n.size) * 1.4),
         c: colors[n.topic] || "#8a8a8a",
-        x: c.x + Math.cos(a) * r, y: c.y + Math.sin(a) * r, vx: 0, vy: 0, i: i,
+        x: c.x + Math.cos(a) * r, y: c.y + Math.sin(a) * r, cx: c.x, cy: c.y, i: i,
       };
       byId[n.id] = node;
       return node;
     });
-    edges = data.edges.map(function (e) { return { a: byId[e.source], b: byId[e.target], w: e.weight }; })
-      .filter(function (e) { return e.a && e.b; });
-    centers.__ = { x: 0, y: 0 };
-    nodes.forEach(function (n) { n.center = centers[n.topic] || centers.__; });
+    var ea = [], eb = [], ew = [];
+    data.edges.forEach(function (e) {
+      var a = byId[e.source], b = byId[e.target];
+      if (!a || !b) return;
+      edges.push({ a: a, b: b, w: e.weight });
+      ea.push(a.i); eb.push(b.i); ew.push(e.weight);
+    });
+    var gmap = {};
+    nodes.forEach(function (n) {
+      var g = gmap[n.topic] || (gmap[n.topic] = { topic: n.topic, c: n.c, nodes: [] });
+      g.nodes.push(n);
+    });
+    groups = Object.keys(gmap).map(function (k) { return gmap[k]; });
 
     resize();
-    if (reduce) { for (var s = 0; s < 260 && alpha > 0.02; s++) tick(); fit(); draw(); }
-    else { running = true; requestAnimationFrame(loop); }
-  }
-
-  function tick() {
-    var cell = 36, grid = {}, i, n, m, k, key;
-    for (i = 0; i < nodes.length; i++) {
-      n = nodes[i];
-      key = Math.floor(n.x / cell) + "," + Math.floor(n.y / cell);
-      (grid[key] || (grid[key] = [])).push(n);
-    }
-    for (i = 0; i < nodes.length; i++) {
-      n = nodes[i];
-      var cx = Math.floor(n.x / cell), cy = Math.floor(n.y / cell);
-      for (var gx = -1; gx <= 1; gx++) for (var gy = -1; gy <= 1; gy++) {
-        var list = grid[(cx + gx) + "," + (cy + gy)];
-        if (!list) continue;
-        for (k = 0; k < list.length; k++) {
-          m = list[k];
-          if (m === n) continue;
-          var dx = n.x - m.x, dy = n.y - m.y, d2 = dx * dx + dy * dy;
-          if (d2 > 1296) continue;
-          if (d2 < 0.01) { dx = Math.random() - 0.5; dy = Math.random() - 0.5; d2 = 0.25; }
-          var d = Math.sqrt(d2), f = (36 - d) / d * 0.35 * alpha;
-          n.vx += dx * f; n.vy += dy * f;
-        }
-      }
-      // pull toward the topic cluster centre and (weakly) the origin
-      n.vx += (n.center.x - n.x) * 0.012 * alpha; n.vy += (n.center.y - n.y) * 0.012 * alpha;
-      n.vx -= n.x * 0.0012 * alpha; n.vy -= n.y * 0.0012 * alpha;
-    }
-    for (i = 0; i < edges.length; i++) {
-      var e = edges[i], ex = e.b.x - e.a.x, ey = e.b.y - e.a.y, ed = Math.sqrt(ex * ex + ey * ey) || 0.01;
-      var pull = (ed - 38) / ed * 0.03 * alpha * (0.5 + Math.min(1, e.w * 2));
-      e.a.vx += ex * pull; e.a.vy += ey * pull; e.b.vx -= ex * pull; e.b.vy -= ey * pull;
-    }
-    for (i = 0; i < nodes.length; i++) {
-      n = nodes[i]; n.vx *= 0.82; n.vy *= 0.82; n.x += n.vx; n.y += n.vy;
-    }
-    alpha *= 0.985;
-  }
-
-  function loop() {
-    if (!running) return;
-    tick(); tick();
-    if (!userMoved) fit();
-    draw();
-    if (alpha > 0.03) requestAnimationFrame(loop); else { running = false; if (!userMoved) fit(); draw(); }
+    var blob = new Blob(["(" + layoutWorker.toString() + ")()"], { type: "text/javascript" });
+    var url = URL.createObjectURL(blob);
+    var worker = new Worker(url);
+    URL.revokeObjectURL(url);
+    worker.onmessage = function (ev) {
+      var p = ev.data.pos;
+      for (var i = 0; i < nodes.length; i++) { nodes[i].x = p[2 * i]; nodes[i].y = p[2 * i + 1]; }
+      settled = !!ev.data.done;
+      if (!userMoved) fit();
+      schedule();
+      if (settled) worker.terminate();
+    };
+    var N = nodes.length;
+    worker.postMessage({
+      n: N, sync: reduce,
+      x: Float64Array.from(nodes, function (n) { return n.x; }),
+      y: Float64Array.from(nodes, function (n) { return n.y; }),
+      cx: Float64Array.from(nodes, function (n) { return n.cx; }),
+      cy: Float64Array.from(nodes, function (n) { return n.cy; }),
+      ea: Int32Array.from(ea), eb: Int32Array.from(eb), ew: Float64Array.from(ew),
+    });
   }
 
   function fit() {
@@ -110,24 +154,32 @@
     view.y = h / 2 - ((y0 + y1) / 2) * view.k;
   }
 
-  function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "#888"; }
+  var themeCache = { theme: null, muted: "#888", text: "#000" };
+  function themeColors() {
+    var t = document.documentElement.dataset.theme || "light";
+    if (themeCache.theme !== t) {
+      var cs = getComputedStyle(document.documentElement);
+      themeCache = { theme: t, muted: cs.getPropertyValue("--muted").trim() || "#888", text: cs.getPropertyValue("--text").trim() || "#000" };
+    }
+    return themeCache;
+  }
 
   function draw() {
+    var tc = themeColors();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.setTransform(dpr * view.k, 0, 0, dpr * view.k, dpr * view.x, dpr * view.y);
     var i, e, n;
     ctx.lineWidth = 1 / view.k;
-    ctx.strokeStyle = css("--muted");
+    ctx.strokeStyle = tc.muted;
     ctx.globalAlpha = active ? 0.07 : 0.28;
     ctx.beginPath();
-    for (i = 0; i < edges.length; i++) {
+    for (i = 0; settled && i < edges.length; i++) {
       e = edges[i];
-      if (active && !(e.a.topic === active && e.b.topic === active)) { ctx.moveTo(e.a.x, e.a.y); ctx.lineTo(e.b.x, e.b.y); }
-      else if (!active) { ctx.moveTo(e.a.x, e.a.y); ctx.lineTo(e.b.x, e.b.y); }
+      if (!active || !(e.a.topic === active && e.b.topic === active)) { ctx.moveTo(e.a.x, e.a.y); ctx.lineTo(e.b.x, e.b.y); }
     }
     ctx.stroke();
-    if (active) {
+    if (active && settled) {
       ctx.globalAlpha = 0.6; ctx.strokeStyle = colors[active] || "#888"; ctx.beginPath();
       for (i = 0; i < edges.length; i++) {
         e = edges[i];
@@ -135,21 +187,28 @@
       }
       ctx.stroke();
     }
-    for (i = 0; i < nodes.length; i++) {
-      n = nodes[i];
-      ctx.globalAlpha = active && n.topic !== active ? 0.13 : 1;
-      ctx.fillStyle = n.c;
-      ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, 6.2832); ctx.fill();
+    // one path per topic colour keeps draw calls few even with thousands of nodes
+    for (var g = 0; g < groups.length; g++) {
+      var grp = groups[g];
+      ctx.globalAlpha = active && grp.topic !== active ? 0.13 : 1;
+      ctx.fillStyle = grp.c;
+      ctx.beginPath();
+      for (i = 0; i < grp.nodes.length; i++) {
+        n = grp.nodes[i];
+        ctx.moveTo(n.x + n.r, n.y);
+        ctx.arc(n.x, n.y, n.r, 0, 6.2832);
+      }
+      ctx.fill();
     }
     ctx.globalAlpha = 1;
     if (hover) {
-      ctx.lineWidth = 2 / view.k; ctx.strokeStyle = css("--text");
+      ctx.lineWidth = 2 / view.k; ctx.strokeStyle = tc.text;
       ctx.beginPath(); ctx.arc(hover.x, hover.y, hover.r + 2 / view.k, 0, 6.2832); ctx.stroke();
     }
   }
 
   function resize() {
-    dpr = window.devicePixelRatio || 1;
+    dpr = Math.min(2, window.devicePixelRatio || 1);
     w = wrap.clientWidth; h = wrap.clientHeight;
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     if (!userMoved) fit();
@@ -176,8 +235,7 @@
     canvas.setPointerCapture(ev.pointerId);
     pointers[ev.pointerId] = pos(ev);
     startPos = pos(ev); dragged = false;
-    var ids = Object.keys(pointers);
-    if (ids.length === 2) pinch = pinchState();
+    if (Object.keys(pointers).length === 2) pinch = pinchState();
     tip.hidden = true;
   });
   function pinchState() {

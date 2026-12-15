@@ -40,8 +40,13 @@
         processTerm: function (t) { return norm(t); },
         searchOptions: { combineWith: "AND" },
       });
-      index.addAll(items);
-      render(input.value);
+      // index in small chunks so typing and scrolling stay responsive on slow phones
+      var pos = 0;
+      (function chunk() {
+        index.addAll(items.slice(pos, pos + 60));
+        pos += 60;
+        if (pos < items.length) setTimeout(chunk, 0); else render(input.value);
+      })();
     });
   input.addEventListener("input", function () {
     var q = input.value;

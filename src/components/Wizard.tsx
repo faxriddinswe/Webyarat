@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { TopicRef } from "@/ai/schemas";
 import { yearOf } from "@/core/dates";
 import type { Post } from "@/core/types";
+import { clearSession, loadSession, saveSession, type SavedSession } from "@/lib/persist";
 import { toSiteInput, zipFileName } from "@/lib/site-input";
 import { addTopic, deleteTopic, mergeTopics, renameTopic } from "@/lib/topics";
 import { useAi } from "@/lib/useAi";
@@ -11,6 +12,7 @@ import { useAnalysis } from "@/lib/useAnalysis";
 import { useBuild } from "@/lib/useBuild";
 import { AnalysisStep } from "./AnalysisStep";
 import { DoneStep } from "./DoneStep";
+import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { ReviewStep } from "./ReviewStep";
 import { UploadStep, type SiteMeta } from "./UploadStep";
@@ -20,6 +22,18 @@ export function Wizard() {
   const [meta, setMeta] = useState<SiteMeta | null>(null);
   const [posts, setPosts] = useState<Post[]>([]);
   const [topics, setTopics] = useState<TopicRef[]>([]);
+  const [saved, setSaved] = useState<SavedSession | null>(null);
+
+  useEffect(() => {
+    void loadSession().then(setSaved);
+  }, []);
+
+  // Persist review state (debounced) so a refresh does not lose work.
+  useEffect(() => {
+    if (step < 2 || !meta || posts.length === 0) return;
+    const t = setTimeout(() => void saveSession({ meta, posts, topics, savedAt: Date.now() }), 800);
+    return () => clearTimeout(t);
+  }, [step, meta, posts, topics]);
 
   const ai = useAi((finalPosts, finalTopics) => {
     setPosts(finalPosts);
@@ -34,10 +48,11 @@ export function Wizard() {
   const build = useBuild();
 
   const begin = useCallback(
-    (m: SiteMeta) => {
+    (m: SiteMeta, file: File) => {
       setMeta(m);
+      setSaved(null);
       setStep(1);
-      start(m.file);
+      start(file);
     },
     [start],
   );
@@ -77,7 +92,31 @@ export function Wizard() {
     <>
       <Header step={step} />
       <main className="mx-auto max-w-6xl px-4 py-8">
-        {step === 0 && <UploadStep onStart={begin} />}
+        {step === 0 && (
+          <UploadStep
+            onStart={begin}
+            saved={
+              saved
+                ? {
+                    name: saved.meta.name,
+                    count: saved.posts.filter((p) => !p.excluded).length,
+                    savedAt: saved.savedAt,
+                  }
+                : null
+            }
+            onResume={() => {
+              if (!saved) return;
+              setMeta(saved.meta);
+              setPosts(saved.posts);
+              setTopics(saved.topics);
+              setStep(2);
+            }}
+            onDiscard={() => {
+              void clearSession();
+              setSaved(null);
+            }}
+          />
+        )}
         {step === 1 && (
           <AnalysisStep
             analysis={analysis.state}
@@ -126,6 +165,7 @@ export function Wizard() {
             onReset={() => {
               cancel();
               build.reset();
+              void clearSession();
               setPosts([]);
               setTopics([]);
               setMeta(null);
@@ -133,6 +173,7 @@ export function Wizard() {
           />
         )}
       </main>
+      <Footer />
     </>
   );
 }

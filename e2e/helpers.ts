@@ -1,8 +1,12 @@
 import { createServer, type Server } from "node:http";
-import { existsSync, readFileSync, statSync } from "node:fs";
-import { extname, join, normalize } from "node:path";
+import { cpSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { dirname, extname, join, normalize } from "node:path";
 import { unzipSync } from "fflate";
 import type { Page } from "@playwright/test";
+import { runPipeline } from "../src/core/pipeline";
+import { toSiteInput } from "../src/lib/site-input";
+import { buildSiteFiles, STATIC_ASSETS } from "../src/site/build";
+import { withSimilarity } from "../src/site/graph";
 
 const TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
@@ -63,4 +67,38 @@ export async function generateZip(page: Page, fixture: string, outPath: string, 
   const [dl] = await Promise.all([page.waitForEvent("download"), link.click()]);
   await dl.saveAs(outPath);
   return dl.suggestedFilename();
+}
+
+const TOPIC_KEYS: [string, string, RegExp][] = [
+  ["talim", "Taʼlim va ilm", /oʻqish|imtihon|dars|talaba/i],
+  ["biznes", "Biznes va pul", /narx|mijoz|xarajat|tadbirkor|soliq/i],
+  ["texnologiya", "Texnologiya", /parol|dasturlash|telefon|sunʼiy|server/i],
+  ["salomatlik", "Salomatlik", /uyqu|ovqat|nafas|shifokor/i],
+  ["sayohat", "Sayohat", /sayohat|poyezd|tog'|samarqand/i],
+];
+
+/** Builds a full site (with topics, similarity and static assets) into dir, without the browser worker. */
+export function buildSite(dir: string, fixture: string) {
+  const res = runPipeline(readFileSync(fixture, "utf8"));
+  const topics = [
+    ...TOPIC_KEYS.map(([slug, name]) => ({ slug, name })),
+    { slug: "hayot", name: "Hayot" },
+  ];
+  const posts = res.posts.map((p) => ({
+    ...p,
+    topics: [TOPIC_KEYS.find(([, , re]) => re.test(p.plainText))?.[0] ?? "hayot"],
+  }));
+  const site = withSimilarity(
+    toSiteInput({ name: "Xarita", author: "Aziz", description: "x" }, posts, topics),
+  );
+  const files = buildSiteFiles(site);
+  for (const [f, c] of Object.entries(files)) {
+    mkdirSync(dirname(join(dir, f)), { recursive: true });
+    writeFileSync(join(dir, f), c);
+  }
+  for (const a of STATIC_ASSETS) {
+    mkdirSync(dirname(join(dir, a)), { recursive: true });
+    cpSync(join("public/site-assets", a.replace(/^assets\//, "")), join(dir, a));
+  }
+  return site;
 }

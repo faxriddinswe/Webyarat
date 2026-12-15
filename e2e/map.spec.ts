@@ -1,46 +1,9 @@
-import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 import { expect, test } from "@playwright/test";
-import { runPipeline } from "../src/core/pipeline";
-import { toSiteInput } from "../src/lib/site-input";
-import { buildSiteFiles, STATIC_ASSETS } from "../src/site/build";
-import { withSimilarity } from "../src/site/graph";
-import { serveDir } from "./helpers";
-
-const TOPIC_KEYS: [string, string, RegExp][] = [
-  ["talim", "Taʼlim va ilm", /oʻqish|imtihon|dars|talaba/i],
-  ["biznes", "Biznes va pul", /narx|mijoz|xarajat|tadbirkor|soliq/i],
-  ["texnologiya", "Texnologiya", /parol|dasturlash|telefon|sunʼiy|server/i],
-  ["salomatlik", "Salomatlik", /uyqu|ovqat|nafas|shifokor/i],
-  ["sayohat", "Sayohat", /sayohat|poyezd|tog'|samarqand/i],
-];
-
-function buildSite(dir: string, fixture: string) {
-  const res = runPipeline(readFileSync(fixture, "utf8"));
-  const topics = [
-    ...TOPIC_KEYS.map(([slug, name]) => ({ slug, name })),
-    { slug: "hayot", name: "Hayot" },
-  ];
-  const posts = res.posts.map((p) => ({
-    ...p,
-    topics: [TOPIC_KEYS.find(([, , re]) => re.test(p.plainText))?.[0] ?? "hayot"],
-  }));
-  const site = withSimilarity(
-    toSiteInput({ name: "Xarita", author: "Aziz", description: "x" }, posts, topics),
-  );
-  const files = buildSiteFiles(site);
-  for (const [f, c] of Object.entries(files)) {
-    mkdirSync(dirname(join(dir, f)), { recursive: true });
-    writeFileSync(join(dir, f), c);
-  }
-  for (const a of STATIC_ASSETS) {
-    mkdirSync(dirname(join(dir, a)), { recursive: true });
-    cpSync(join("public/site-assets", a.replace(/^assets\//, "")), join(dir, a));
-  }
-  return site;
-}
+import { buildSite, serveDir } from "./helpers";
 
 test("knowledge map: node count, filters, hover, click, pan/zoom", async ({ browser }) => {
   const dir = mkdtempSync(join(tmpdir(), "blogen-map-"));

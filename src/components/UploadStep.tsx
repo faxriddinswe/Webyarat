@@ -15,14 +15,29 @@ const inputCls =
   "min-h-11 w-full rounded-lg border border-border bg-surface px-3 text-sm text-text placeholder:text-muted";
 
 export interface SiteMeta {
-  file: File;
   name: string;
   author: string;
   description: string;
   siteUrl: string;
 }
 
-export function UploadStep({ onStart }: { onStart: (m: SiteMeta) => void }) {
+export interface SavedInfo {
+  name: string;
+  count: number;
+  savedAt: number;
+}
+
+export function UploadStep({
+  onStart,
+  saved,
+  onResume,
+  onDiscard,
+}: {
+  onStart: (m: SiteMeta, file: File) => void;
+  saved: SavedInfo | null;
+  onResume: () => void;
+  onDiscard: () => void;
+}) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
   const [name, setName] = useState("");
@@ -43,6 +58,21 @@ export function UploadStep({ onStart }: { onStart: (m: SiteMeta) => void }) {
           Kanalingizni eksport qiling, result.json faylini yuklang — bir necha daqiqada tayyor sayt
           zip faylini oling.
         </p>
+
+        {saved && (
+          <Card className="mt-6 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm">
+              <strong>Oldingi ish topildi:</strong> {saved.name} · {saved.count} maqola ·{" "}
+              {new Date(saved.savedAt).toLocaleString("uz")}
+            </p>
+            <div className="flex gap-2">
+              <Button onClick={onResume}>Davom etish</Button>
+              <Button variant="secondary" onClick={onDiscard}>
+                Yangisini boshlash
+              </Button>
+            </div>
+          </Card>
+        )}
 
         <div
           onDragOver={(e) => {
@@ -134,13 +164,15 @@ export function UploadStep({ onStart }: { onStart: (m: SiteMeta) => void }) {
               disabled={!ready}
               onClick={() =>
                 file &&
-                onStart({
+                onStart(
+                  {
+                    name: name.trim(),
+                    author: author.trim(),
+                    description: desc.trim(),
+                    siteUrl: siteUrl.trim(),
+                  },
                   file,
-                  name: name.trim(),
-                  author: author.trim(),
-                  description: desc.trim(),
-                  siteUrl: siteUrl.trim(),
-                })
+                )
               }
               className="w-full md:w-auto"
             >
