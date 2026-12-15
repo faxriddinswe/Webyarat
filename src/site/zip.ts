@@ -1,5 +1,6 @@
 import { strToU8, zipSync, type Zippable } from "fflate";
 import { STATIC_ASSETS, buildSiteFiles } from "./build";
+import { withSimilarity } from "./graph";
 import type { SiteInput } from "./model";
 
 export type AssetFetcher = (path: string) => Promise<Uint8Array>;
@@ -9,7 +10,7 @@ export async function buildZip(
   fetchAsset: AssetFetcher,
   onProgress: (done: number, total: number) => void = () => {},
 ): Promise<Uint8Array> {
-  const text = buildSiteFiles(site);
+  const text = buildSiteFiles(withSimilarity(site));
   const entries: Zippable = {};
   const names = Object.keys(text);
   const total = names.length + STATIC_ASSETS.length;

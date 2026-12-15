@@ -20,6 +20,7 @@ export interface SitePost {
 }
 
 export interface GraphData {
+  topics?: { slug: string; name: string }[];
   nodes: { id: number; title: string; slug: string; topic: string; size: number }[];
   edges: { source: number; target: number; weight: number }[];
 }

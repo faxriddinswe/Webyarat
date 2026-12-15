@@ -323,3 +323,23 @@ export function notFoundPage(ctx: Ctx): string {
     body: `<h1>Sahifa topilmadi</h1><p class="lead">Bunday sahifa yoʻq yoki koʻchirilgan.</p><p><a class="more" href="/">Bosh sahifaga qaytish</a></p>`,
   });
 }
+
+export function mapPage(ctx: Ctx): string {
+  const total = ctx.site.posts.length;
+  const chips = ctx.hasTopics
+    ? `<div class="chips map-chips" id="map-chips" role="group" aria-label="Mavzu filtri"><button type="button" class="chip" data-topic="" aria-pressed="true">Hammasi</button>${ctx.site.topics
+        .map(
+          (t) =>
+            `<button type="button" class="chip" data-topic="${esc(t.slug)}" aria-pressed="false"><span class="dot" data-topic-dot="${esc(t.slug)}"></span>${esc(t.name)}</button>`,
+        )
+        .join("")}</div>`
+    : "";
+  return layout(ctx, {
+    title: "Bilimlar xaritasi",
+    description: `${total} ta maqola, mazmuni yaqinlari bir-biriga bogʻlangan.`,
+    path: "/xarita/",
+    nav: "map",
+    body: `<h1>Bilimlar xaritasi</h1><p class="lead" id="map-sub">${total} ta maqola, mazmuni yaqinlari bir-biriga bogʻlangan.</p>${chips}<div class="map-wrap" id="map-wrap"><canvas id="map" role="img" aria-label="Maqolalar xaritasi: mazmuni yaqin maqolalar bir-biriga bogʻlangan"></canvas><div class="map-tip" id="map-tip" hidden></div></div><p class="meta">Tugunni bossangiz maqola ochiladi. Surish va kattalashtirish mumkin.</p><noscript><p>Xarita uchun JavaScript kerak. <a href="/maqolalar/">Maqolalar roʻyxati</a></p></noscript>`,
+    extraScripts: ["/assets/graph.js"],
+  });
+}

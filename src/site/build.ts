@@ -6,6 +6,7 @@ import {
   articlesPage,
   homePage,
   makeCtx,
+  mapPage,
   notFoundPage,
   searchPage,
   topicPage,
@@ -22,6 +23,7 @@ export const STATIC_ASSETS = [
   "assets/style.css",
   "assets/app.js",
   "assets/search.js",
+  "assets/graph.js",
   "assets/vendor/minisearch.js",
   "assets/fonts/literata-latin-wght-normal.woff2",
   "assets/fonts/literata-latin-ext-wght-normal.woff2",
@@ -66,6 +68,14 @@ export function buildSiteFiles(site: SiteInput): SiteFiles {
 
   files["yillar/index.html"] = yearsIndex(ctx);
   for (const y of years(ctx)) files[`yil/${y.year}/index.html`] = yearPage(ctx, y.year, y.posts);
+
+  if (site.graph) {
+    files["xarita/index.html"] = mapPage(ctx);
+    files["data/graph.json"] = JSON.stringify({
+      ...site.graph,
+      topics: site.topics.map((t) => ({ slug: t.slug, name: t.name })),
+    });
+  }
 
   files["qidiruv/index.html"] = searchPage(ctx);
   files["404.html"] = notFoundPage(ctx);

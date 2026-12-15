@@ -132,3 +132,13 @@ a.card:hover{border-color:var(--accent)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Knowledge map */
+.map-wrap{position:relative;height:min(68vh,620px);min-height:360px;margin:12px 0;border:1px solid var(--border);border-radius:14px;background:var(--surface);overflow:hidden}
+#map{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#map.dragging{cursor:grabbing}
+.map-tip{position:absolute;pointer-events:none;max-width:260px;padding:6px 10px;border-radius:8px;background:var(--text);color:var(--bg);font:500 13px/1.35 var(--sans);z-index:2}
+.map-tip[hidden]{display:none}
+.map-chips .chip{cursor:pointer;font-family:var(--sans);color:var(--text)}
+.map-chips .chip[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent-soft-text);border-color:transparent}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:var(--muted)}
