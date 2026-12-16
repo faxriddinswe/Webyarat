@@ -41,10 +41,6 @@ const DEPLOY_EXTRA: { title: string; body: string }[] = [
     title: "Yangi postlar qoʻshilganda yangilash",
     body: "Telegram’dan yangi result.json eksport qiling, bu sahifada saytni qayta yasang va yangi zipni yana Vercel Drop’ga tashlang. Eski nusxa alohida loyiha boʻlib qolsa, Vercel panelidan uni oʻchirib tashlashingiz mumkin.",
   },
-  {
-    title: "Sitemap va Google uchun",
-    body: "Sayt manzili chiqqach, boshiga qaytib “Qoʻshimcha sozlamalar”ga shu manzilni yozing va saytni qayta yasang. Shunda sitemap.xml va canonical havolalar qoʻshiladi, bu qidiruv tizimlariga yordam beradi.",
-  },
 ];
 const DEPLOY_ALT =
   "Vercel ishlamasa: app.netlify.com/drop sahifasi ham xuddi shunday ishlaydi. U ham bepul, zip yoki papkani tashlash kifoya.";
