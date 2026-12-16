@@ -1,13 +1,15 @@
 "use client";
 
 import { CheckCircle2, FileJson, Lock } from "lucide-react";
+import Image from "next/image";
 import { useRef, useState } from "react";
 import { Button, Card, StickyAction } from "./ui";
 
 const HOW_TO = [
   "Telegram Desktop ilovasida kanalni oching",
-  "Yuqoridagi ⋮ tugmasini bosing",
-  "“Export chat history” ni tanlang: media belgilarini oling, format — JSON",
+  "Yuqoridagi ⋮ tugmasini bosing va “Export chat history” ni tanlang",
+  "Hech narsani belgilamang (rasm, video, fayllarning hammasi oʻchiq tursin). Format — JSON, From — the oldest message, to — present boʻlsin",
+  "Pastdagi “Export” tugmasini bosing",
   "Hosil boʻlgan result.json faylini shu yerga yuklang",
 ];
 
@@ -223,6 +225,20 @@ export function UploadStep({
               </li>
             ))}
           </ol>
+          <figure className="mt-4">
+            <Image
+              src="/guide/telegram-export.png"
+              width={594}
+              height={760}
+              sizes="(min-width: 1024px) 320px, 90vw"
+              alt="Telegram Desktop’dagi “Chat export settings” oynasi: Photos, Videos va boshqa katakchalar belgilanmagan, Format — JSON, From — the oldest message, to — present"
+              className="border-border h-auto w-full rounded-lg border"
+            />
+            <figcaption className="text-muted mt-2 text-xs">
+              Oynada hech narsa belgilanmagan, format JSON, davr — boshidan hozirgacha. Soʻng
+              “Export” ni bosing.
+            </figcaption>
+          </figure>
         </Card>
         <Card className="text-text-2 flex gap-3 text-sm">
           <Lock size={18} className="text-accent mt-0.5 shrink-0" aria-hidden />
