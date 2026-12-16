@@ -11,6 +11,7 @@ export function Footer() {
           Maxfiylik
         </Link>
       </nav>
+      <p className="mt-1">Yaratuvchi: Faxriddin Baxtiyorov</p>
     </footer>
   );
 }
