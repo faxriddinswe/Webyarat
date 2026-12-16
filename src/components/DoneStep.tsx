@@ -2,12 +2,52 @@ import { CheckCircle2, Download, ExternalLink, Loader2, TriangleAlert } from "lu
 import type { BuildState } from "@/lib/useBuild";
 import { Button, Card } from "./ui";
 
-const DEPLOY = [
-  "Zip faylni yuklab oling",
-  "Quyidagi “Vercel Drop’ni ochish” tugmasini bosing",
-  "Zipni tashlang, loyiha nomini yozing va Deploy tugmasini bosing",
-  "Havolani ulashing, keyinroq oʻz domeningizni ulang",
+const DEPLOY: { title: string; body: string }[] = [
+  {
+    title: "Zip faylni yuklab oling",
+    body: "Yuqoridagi “Zip faylni yuklab olish” tugmasini bosing. Fayl kompyuteringizdagi Downloads (Yuklamalar) papkasiga tushadi. Uni ochish yoki oʻzgartirish shart emas.",
+  },
+  {
+    title: "Vercel’da bepul hisob oching",
+    body: "vercel.com/signup sahifasiga kiring va Hobby (shaxsiy, bepul) rejasini tanlang. Google, GitHub yoki email orqali roʻyxatdan oʻtish mumkin. Karta soʻralmaydi. Hisobingiz bor boʻlsa, shunchaki kiring.",
+  },
+  {
+    title: "Vercel Drop sahifasini oching",
+    body: "Quyidagi “Vercel Drop’ni ochish” tugmasini bosing (yoki brauzerda vercel.com/drop manzilini yozing). Bu sahifa tayyor fayllarni sudrab tashlab joylash uchun moʻljallangan.",
+  },
+  {
+    title: "Zipni sahifaga tashlang",
+    body: "Yuklab olingan zip faylni sichqoncha bilan sahifadagi maydonga sudrab tashlang. Agar zip qabul qilinmasa, uni oldin oching (ustiga ikki marta bosing yoki “Extract / Arxivdan chiqarish” ni tanlang) va hosil boʻlgan papkani tashlang.",
+  },
+  {
+    title: "Loyiha nomini yozing va Deploy ni bosing",
+    body: "Nom lotin harflarida, boʻsh joysiz boʻlsin (masalan: mening-blogim). Shu nom saytingiz manziliga aylanadi. Band boʻlsa, Vercel boshqa nom soʻraydi. Soʻng “Deploy” tugmasini bosing.",
+  },
+  {
+    title: "Bir daqiqa kuting va havolani oling",
+    body: "Vercel saytni joylaydi (odatda 20–60 soniya). Tugagach nomi.vercel.app koʻrinishidagi havola chiqadi. Uni bossangiz, saytingiz ochiladi. Shu havolani boshqalarga ulashishingiz mumkin.",
+  },
+  {
+    title: "Saytni tekshiring",
+    body: "Bosh sahifa, bitta maqola, qidiruv va xaritani oching. Telefonda ham oching: brauzer menyusidan saytni ilova sifatida oʻrnatish mumkin.",
+  },
 ];
+const DEPLOY_EXTRA: { title: string; body: string }[] = [
+  {
+    title: "Oʻz domeningizni ulash (ixtiyoriy)",
+    body: "Domen (masalan, mening-blogim.uz) pullik va alohida sotib olinadi. Sotib olgach: Vercel panelida loyihani oching → Settings → Domains → domenni yozing va Vercel koʻrsatgan DNS yozuvlarini domen sotuvchisida kiriting.",
+  },
+  {
+    title: "Yangi postlar qoʻshilganda yangilash",
+    body: "Telegram’dan yangi result.json eksport qiling, bu sahifada saytni qayta yasang va yangi zipni yana Vercel Drop’ga tashlang. Eski nusxa alohida loyiha boʻlib qolsa, Vercel panelidan uni oʻchirib tashlashingiz mumkin.",
+  },
+  {
+    title: "Sitemap va Google uchun",
+    body: "Sayt manzili chiqqach, boshiga qaytib “Qoʻshimcha sozlamalar”ga shu manzilni yozing va saytni qayta yasang. Shunda sitemap.xml va canonical havolalar qoʻshiladi, bu qidiruv tizimlariga yordam beradi.",
+  },
+];
+const DEPLOY_ALT =
+  "Vercel ishlamasa: app.netlify.com/drop sahifasi ham xuddi shunday ishlaydi. U ham bepul, zip yoki papkani tashlash kifoya.";
 const INCLUDES = [
   "Bosh sahifa, maqolalar, mavzular, yillar",
   "Bilimlar xaritasi va qidiruv",
@@ -82,29 +122,49 @@ export function DoneStep({
             Yangi sayt yasash
           </Button>
         </div>
-      </div>
-      <aside className="grid content-start gap-4">
-        <Card>
-          <h2 className="font-serif text-lg font-semibold">Internetga joylash · 2 daqiqa</h2>
-          <ol className="text-text-2 mt-3 grid gap-2 text-sm">
-            {DEPLOY.map((t, i) => (
-              <li key={t} className="flex gap-3">
-                <span className="bg-accent-soft text-accent-soft-text flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold">
+        <section className="mt-10" aria-labelledby="deploy-title">
+          <h2 id="deploy-title" className="font-serif text-2xl font-semibold">
+            Internetga joylash: qadamma-qadam
+          </h2>
+          <p className="text-text-2 mt-2 text-sm">
+            Taxminan 5 daqiqa vaqt ketadi. Dasturlash bilimi va pul kerak emas.
+          </p>
+          <ol className="mt-5 grid gap-4">
+            {DEPLOY.map((st, i) => (
+              <li key={st.title} className="flex gap-4">
+                <span className="bg-accent-soft text-accent-soft-text flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold">
                   {i + 1}
                 </span>
-                {t}
+                <div>
+                  <h3 className="font-medium">{st.title}</h3>
+                  <p className="text-text-2 mt-1 text-sm leading-relaxed">{st.body}</p>
+                  {i === 2 && (
+                    <a
+                      href="https://vercel.com/drop"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bg-accent text-on-accent mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium hover:opacity-90"
+                    >
+                      Vercel Drop’ni ochish <ExternalLink size={16} aria-hidden />
+                    </a>
+                  )}
+                </div>
               </li>
             ))}
           </ol>
-          <a
-            href="https://vercel.com/drop"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="border-border bg-surface-2 text-text hover:bg-surface mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border px-5 text-sm font-medium"
-          >
-            Vercel Drop’ni ochish <ExternalLink size={16} aria-hidden />
-          </a>
-        </Card>
+          <h2 className="mt-10 font-serif text-xl font-semibold">Keyingi qadamlar</h2>
+          <div className="mt-4 grid gap-3">
+            {DEPLOY_EXTRA.map((st) => (
+              <Card key={st.title}>
+                <h3 className="font-medium">{st.title}</h3>
+                <p className="text-text-2 mt-1 text-sm leading-relaxed">{st.body}</p>
+              </Card>
+            ))}
+          </div>
+          <p className="text-muted mt-4 text-sm">{DEPLOY_ALT}</p>
+        </section>
+      </div>
+      <aside className="grid content-start gap-4">
         <Card>
           <h2 className="font-medium">Saytda nimalar bor</h2>
           <ul className="text-text-2 mt-2 grid list-disc gap-1 pl-5 text-sm">
@@ -112,10 +172,6 @@ export function DoneStep({
               <li key={t}>{t}</li>
             ))}
           </ul>
-        </Card>
-        <Card className="text-text-2 text-sm">
-          Kanalga yangi postlar qoʻshilganda yangi result.json bilan saytni qayta yasang va yangi
-          zipni Vercel&apos;ga yuklang.
         </Card>
       </aside>
     </div>
