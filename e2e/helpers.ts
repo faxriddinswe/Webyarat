@@ -48,16 +48,12 @@ export async function skipAi(page: Page) {
   await page.getByRole("button", { name: "Mavzularsiz davom etish" }).click();
 }
 
-export async function generateZip(page: Page, fixture: string, outPath: string, siteUrl = "") {
+export async function generateZip(page: Page, fixture: string, outPath: string) {
   await page.goto("/");
   await page.setInputFiles('input[type="file"]', fixture);
   await page.getByLabel("Sayt nomi").fill("Aziz Rahimov blogi");
   await page.getByLabel("Muallif ismi").fill("Aziz Rahimov");
   await page.getByLabel("Qisqa tavsif").fill("Oʻylar va kuzatuvlar.");
-  if (siteUrl) {
-    await page.getByText("Qoʻshimcha sozlamalar").click();
-    await page.getByLabel(/Sayt manzili/).fill(siteUrl);
-  }
   await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: "Saytni yaratish" }).click();
   await skipAi(page);

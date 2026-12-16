@@ -1,18 +1,17 @@
 "use client";
 
-import { FileJson, Lock } from "lucide-react";
+import { Check, CheckCircle2, FileJson, Lock } from "lucide-react";
 import { useRef, useState } from "react";
+import { ExportShot, ExportSteps } from "./ExportGuide";
 import { Button, Card, StickyAction } from "./ui";
-
-const HOW_TO = [
-  "Telegram Desktop ilovasida kanalni oching",
-  "Yuqoridagi ⋮ tugmasini bosing",
-  "“Export chat history” ni tanlang: media belgilarini oling, format — JSON",
-  "Hosil boʻlgan result.json faylini shu yerga yuklang",
-];
 
 const inputCls =
   "min-h-11 w-full rounded-lg border border-border bg-surface px-3 text-sm text-text placeholder:text-muted";
+
+function formatSize(bytes: number): string {
+  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} kB`;
+  return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+}
 
 export interface SiteMeta {
   name: string;
@@ -43,10 +42,15 @@ export function UploadStep({
   const [name, setName] = useState("");
   const [author, setAuthor] = useState("");
   const [desc, setDesc] = useState("");
-  const [siteUrl, setSiteUrl] = useState("");
   const [owner, setOwner] = useState(false);
   const [drag, setDrag] = useState(false);
-  const ready = Boolean(file && name.trim() && author.trim() && owner);
+  const missing = [
+    !file && "result.json faylini tanlang",
+    !name.trim() && "sayt nomini yozing",
+    !author.trim() && "muallif ismini yozing",
+    !owner && "“Bu kanal meniki…” katakchasini belgilang",
+  ].filter((m): m is string => Boolean(m));
+  const ready = missing.length === 0;
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_360px]">
@@ -58,6 +62,27 @@ export function UploadStep({
           Kanalingizni eksport qiling, result.json faylini yuklang — bir necha daqiqada tayyor sayt
           zip faylini oling.
         </p>
+
+        <ul className="mt-4 flex flex-wrap gap-2 text-xs font-medium">
+          {["Bepul", "Brauzeringizda ishlaydi", "Natija — bitta zip fayl"].map((t) => (
+            <li
+              key={t}
+              className="bg-accent-soft text-accent-soft-text flex items-center gap-1.5 rounded-full px-3 py-1"
+            >
+              <Check size={14} aria-hidden /> {t}
+            </li>
+          ))}
+        </ul>
+
+        <details className="border-border bg-surface mt-5 rounded-xl border p-4 lg:hidden">
+          <summary className="min-h-6 cursor-pointer font-medium">
+            result.json qanday olinadi?
+          </summary>
+          <div className="mt-4">
+            <ExportSteps />
+          </div>
+          <ExportShot className="mt-4" />
+        </details>
 
         {saved && (
           <Card className="mt-6 flex flex-wrap items-center justify-between gap-3">
@@ -90,12 +115,24 @@ export function UploadStep({
             drag ? "border-accent bg-accent-soft" : "border-border-dashed bg-surface"
           }`}
         >
-          <FileJson size={32} className="text-accent" aria-hidden />
-          <p className="font-medium">
-            {file ? file.name : "result.json faylini shu yerga tashlang"}
-          </p>
+          {file ? (
+            <CheckCircle2 size={36} className="text-accent" aria-hidden />
+          ) : (
+            <FileJson size={32} className="text-accent" aria-hidden />
+          )}
+          {file ? (
+            <div role="status" className="grid gap-1">
+              <p className="text-accent-soft-text bg-accent-soft rounded-full px-3 py-1 text-sm font-semibold">
+                ✓ Fayl qabul qilindi
+              </p>
+              <p className="font-medium break-all">{file.name}</p>
+              <p className="text-muted text-xs">{formatSize(file.size)}</p>
+            </div>
+          ) : (
+            <p className="font-medium">result.json faylini shu yerga tashlang</p>
+          )}
           <Button variant="secondary" onClick={() => inputRef.current?.click()}>
-            Faylni tanlash
+            {file ? "Boshqa fayl tanlash" : "Faylni tanlash"}
           </Button>
           <p className="text-muted text-xs">Faqat .json · rasm va boshqa fayllar kerak emas</p>
           <input
@@ -131,22 +168,6 @@ export function UploadStep({
             />
             <span className="text-muted text-xs font-normal">bosh sahifada chiqadi</span>
           </label>
-          <details className="border-border bg-surface rounded-lg border p-3 text-sm">
-            <summary className="min-h-6 cursor-pointer font-medium">Qoʻshimcha sozlamalar</summary>
-            <label className="mt-3 grid gap-1.5 font-medium">
-              Sayt manzili (ixtiyoriy)
-              <input
-                className={inputCls}
-                value={siteUrl}
-                placeholder="https://aziz-rahimov.vercel.app"
-                inputMode="url"
-                onChange={(e) => setSiteUrl(e.target.value)}
-              />
-              <span className="text-muted text-xs font-normal">
-                Toʻldirsangiz sitemap.xml va canonical havolalar yaratiladi
-              </span>
-            </label>
-          </details>
           <label className="flex min-h-11 items-start gap-3 text-sm">
             <input
               type="checkbox"
@@ -159,6 +180,11 @@ export function UploadStep({
         </div>
 
         <div className="mt-6 pb-20 md:pb-0">
+          {!ready && (
+            <p className="text-text-2 mb-3 text-sm" role="status">
+              Davom etish uchun: {missing.join(", ")}.
+            </p>
+          )}
           <StickyAction>
             <Button
               disabled={!ready}
@@ -169,7 +195,7 @@ export function UploadStep({
                     name: name.trim(),
                     author: author.trim(),
                     description: desc.trim(),
-                    siteUrl: siteUrl.trim(),
+                    siteUrl: "",
                   },
                   file,
                 )
@@ -183,18 +209,12 @@ export function UploadStep({
       </div>
 
       <aside className="grid content-start gap-4">
-        <Card>
+        <Card className="hidden lg:block">
           <h2 className="font-serif text-lg font-semibold">result.json qanday olinadi</h2>
-          <ol className="text-text-2 mt-3 grid gap-3 text-sm">
-            {HOW_TO.map((t, i) => (
-              <li key={t} className="flex gap-3">
-                <span className="bg-accent-soft text-accent-soft-text flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold">
-                  {i + 1}
-                </span>
-                {t}
-              </li>
-            ))}
-          </ol>
+          <div className="mt-3">
+            <ExportSteps />
+          </div>
+          <ExportShot className="mt-4" />
         </Card>
         <Card className="text-text-2 flex gap-3 text-sm">
           <Lock size={18} className="text-accent mt-0.5 shrink-0" aria-hidden />
