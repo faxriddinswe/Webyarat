@@ -33,3 +33,11 @@ test("rejects a non-Telegram file", async ({ page }) => {
   await page.getByRole("button", { name: "Saytni yaratish" }).click();
   await expect(page.getByText("Bu fayl Telegram export fayliga oʻxshamaydi")).toBeVisible();
 });
+
+test("shows a clear confirmation once the file is accepted", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByText("Fayl qabul qilindi")).toHaveCount(0);
+  await page.setInputFiles("input[type=file]", "fixtures/small.json");
+  await expect(page.getByText("Fayl qabul qilindi")).toBeVisible();
+  await expect(page.getByText("small.json")).toBeVisible();
+});

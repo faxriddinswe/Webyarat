@@ -1,6 +1,6 @@
 "use client";
 
-import { FileJson, Lock } from "lucide-react";
+import { CheckCircle2, FileJson, Lock } from "lucide-react";
 import { useRef, useState } from "react";
 import { Button, Card, StickyAction } from "./ui";
 
@@ -13,6 +13,11 @@ const HOW_TO = [
 
 const inputCls =
   "min-h-11 w-full rounded-lg border border-border bg-surface px-3 text-sm text-text placeholder:text-muted";
+
+function formatSize(bytes: number): string {
+  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} kB`;
+  return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+}
 
 export interface SiteMeta {
   name: string;
@@ -96,12 +101,24 @@ export function UploadStep({
             drag ? "border-accent bg-accent-soft" : "border-border-dashed bg-surface"
           }`}
         >
-          <FileJson size={32} className="text-accent" aria-hidden />
-          <p className="font-medium">
-            {file ? file.name : "result.json faylini shu yerga tashlang"}
-          </p>
+          {file ? (
+            <CheckCircle2 size={36} className="text-accent" aria-hidden />
+          ) : (
+            <FileJson size={32} className="text-accent" aria-hidden />
+          )}
+          {file ? (
+            <div role="status" className="grid gap-1">
+              <p className="text-accent-soft-text bg-accent-soft rounded-full px-3 py-1 text-sm font-semibold">
+                ✓ Fayl qabul qilindi
+              </p>
+              <p className="font-medium break-all">{file.name}</p>
+              <p className="text-muted text-xs">{formatSize(file.size)}</p>
+            </div>
+          ) : (
+            <p className="font-medium">result.json faylini shu yerga tashlang</p>
+          )}
           <Button variant="secondary" onClick={() => inputRef.current?.click()}>
-            Faylni tanlash
+            {file ? "Boshqa fayl tanlash" : "Faylni tanlash"}
           </Button>
           <p className="text-muted text-xs">Faqat .json · rasm va boshqa fayllar kerak emas</p>
           <input
