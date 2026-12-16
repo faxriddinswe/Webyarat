@@ -1,17 +1,9 @@
 "use client";
 
-import { CheckCircle2, FileJson, Lock } from "lucide-react";
-import Image from "next/image";
+import { Check, CheckCircle2, FileJson, Lock } from "lucide-react";
 import { useRef, useState } from "react";
+import { ExportShot, ExportSteps } from "./ExportGuide";
 import { Button, Card, StickyAction } from "./ui";
-
-const HOW_TO = [
-  "Telegram Desktop ilovasida kanalni oching",
-  "Yuqoridagi ⋮ tugmasini bosing va “Export chat history” ni tanlang",
-  "Hech narsani belgilamang (rasm, video, fayllarning hammasi oʻchiq tursin). Format — JSON, From — the oldest message, to — present boʻlsin",
-  "Pastdagi “Export” tugmasini bosing",
-  "Hosil boʻlgan result.json faylini shu yerga yuklang",
-];
 
 const inputCls =
   "min-h-11 w-full rounded-lg border border-border bg-surface px-3 text-sm text-text placeholder:text-muted";
@@ -71,6 +63,27 @@ export function UploadStep({
           Kanalingizni eksport qiling, result.json faylini yuklang — bir necha daqiqada tayyor sayt
           zip faylini oling.
         </p>
+
+        <ul className="mt-4 flex flex-wrap gap-2 text-xs font-medium">
+          {["Bepul", "Brauzeringizda ishlaydi", "Natija — bitta zip fayl"].map((t) => (
+            <li
+              key={t}
+              className="bg-accent-soft text-accent-soft-text flex items-center gap-1.5 rounded-full px-3 py-1"
+            >
+              <Check size={14} aria-hidden /> {t}
+            </li>
+          ))}
+        </ul>
+
+        <details className="border-border bg-surface mt-5 rounded-xl border p-4 lg:hidden">
+          <summary className="min-h-6 cursor-pointer font-medium">
+            result.json qanday olinadi?
+          </summary>
+          <div className="mt-4">
+            <ExportSteps />
+          </div>
+          <ExportShot className="mt-4" />
+        </details>
 
         {saved && (
           <Card className="mt-6 flex flex-wrap items-center justify-between gap-3">
@@ -213,32 +226,12 @@ export function UploadStep({
       </div>
 
       <aside className="grid content-start gap-4">
-        <Card>
+        <Card className="hidden lg:block">
           <h2 className="font-serif text-lg font-semibold">result.json qanday olinadi</h2>
-          <ol className="text-text-2 mt-3 grid gap-3 text-sm">
-            {HOW_TO.map((t, i) => (
-              <li key={t} className="flex gap-3">
-                <span className="bg-accent-soft text-accent-soft-text flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold">
-                  {i + 1}
-                </span>
-                {t}
-              </li>
-            ))}
-          </ol>
-          <figure className="mt-4">
-            <Image
-              src="/guide/telegram-export.png"
-              width={594}
-              height={760}
-              sizes="(min-width: 1024px) 320px, 90vw"
-              alt="Telegram Desktop’dagi “Chat export settings” oynasi: Photos, Videos va boshqa katakchalar belgilanmagan, Format — JSON, From — the oldest message, to — present"
-              className="border-border h-auto w-full rounded-lg border"
-            />
-            <figcaption className="text-muted mt-2 text-xs">
-              Oynada hech narsa belgilanmagan, format JSON, davr — boshidan hozirgacha. Soʻng
-              “Export” ni bosing.
-            </figcaption>
-          </figure>
+          <div className="mt-3">
+            <ExportSteps />
+          </div>
+          <ExportShot className="mt-4" />
         </Card>
         <Card className="text-text-2 flex gap-3 text-sm">
           <Lock size={18} className="text-accent mt-0.5 shrink-0" aria-hidden />

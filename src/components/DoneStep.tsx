@@ -1,10 +1,10 @@
-import { CheckCircle2, Download, Loader2, TriangleAlert } from "lucide-react";
+import { CheckCircle2, Download, ExternalLink, Loader2, TriangleAlert } from "lucide-react";
 import type { BuildState } from "@/lib/useBuild";
 import { Button, Card } from "./ui";
 
 const DEPLOY = [
   "Zip faylni yuklab oling",
-  "vercel.com/drop sahifasini oching",
+  "Quyidagi “Vercel Drop’ni ochish” tugmasini bosing",
   "Zipni tashlang, loyiha nomini yozing va Deploy tugmasini bosing",
   "Havolani ulashing, keyinroq oʻz domeningizni ulang",
 ];
@@ -88,11 +88,22 @@ export function DoneStep({
           <h2 className="font-serif text-lg font-semibold">Internetga joylash · 2 daqiqa</h2>
           <ol className="text-text-2 mt-3 grid gap-2 text-sm">
             {DEPLOY.map((t, i) => (
-              <li key={t}>
-                {i + 1}. {t}
+              <li key={t} className="flex gap-3">
+                <span className="bg-accent-soft text-accent-soft-text flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold">
+                  {i + 1}
+                </span>
+                {t}
               </li>
             ))}
           </ol>
+          <a
+            href="https://vercel.com/drop"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="border-border bg-surface-2 text-text hover:bg-surface mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border px-5 text-sm font-medium"
+          >
+            Vercel Drop’ni ochish <ExternalLink size={16} aria-hidden />
+          </a>
         </Card>
         <Card>
           <h2 className="font-medium">Saytda nimalar bor</h2>

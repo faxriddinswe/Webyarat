@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { H2, Shot, StaticPage } from "@/components/StaticPage";
+import { ExportShot } from "@/components/ExportGuide";
+import { H2, StaticPage } from "@/components/StaticPage";
 
 export const metadata: Metadata = {
   title: "Qanday ishlaydi — Blogen",
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 const FAQ: [string, string][] = [
   [
     "Rasmlar va videolar saytga chiqadimi?",
-    "Yoʻq. Blogen faqat matnli postlar bilan ishlaydi, shuning uchun eksport paytida media belgilarini olib tashlang va faqat result.json ni yuklang.",
+    "Yoʻq. Blogen faqat matnli postlar bilan ishlaydi, shuning uchun eksport paytida hech narsani belgilamang va faqat result.json ni yuklang.",
   ],
   [
     "Reklama va eʼlonlar saytga tushib qolmaydimi?",
@@ -56,10 +57,13 @@ export default function Page() {
         <li>Telegram Desktop ilovasida kanalingizni oching.</li>
         <li>Yuqori oʻng burchakdagi ⋮ tugmasini bosing.</li>
         <li>“Export chat history” ni tanlang.</li>
-        <li>Photos, Videos, Files kabi media belgilarini olib tashlang.</li>
-        <li>Format sifatida “Machine-readable JSON” ni tanlab, “Export” ni bosing.</li>
+        <li>
+          Hech narsani belgilamang: Photos, Videos, Files va boshqa katakchalar oʻchiq tursin.
+        </li>
+        <li>Format — JSON, From — the oldest message, to — present boʻlsin.</li>
+        <li>Pastdagi “Export” tugmasini bosing.</li>
       </ol>
-      <Shot label="Export chat history oynasi" />
+      <ExportShot className="max-w-sm" />
 
       <H2>Vercel Drop bilan joylash</H2>
       <ol className="grid list-decimal gap-2 pl-6">
@@ -78,7 +82,6 @@ export default function Page() {
         <li>Loyiha nomini yozing va Deploy tugmasini bosing.</li>
         <li>Tayyor havolani ulashing yoki keyinroq oʻz domeningizni ulang.</li>
       </ol>
-      <Shot label="Vercel Drop sahifasi" />
 
       <H2>Saytni yangilash</H2>
       <p>
