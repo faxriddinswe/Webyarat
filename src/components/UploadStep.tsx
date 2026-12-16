@@ -46,7 +46,13 @@ export function UploadStep({
   const [siteUrl, setSiteUrl] = useState("");
   const [owner, setOwner] = useState(false);
   const [drag, setDrag] = useState(false);
-  const ready = Boolean(file && name.trim() && author.trim() && owner);
+  const missing = [
+    !file && "result.json faylini tanlang",
+    !name.trim() && "sayt nomini yozing",
+    !author.trim() && "muallif ismini yozing",
+    !owner && "“Bu kanal meniki…” katakchasini belgilang",
+  ].filter((m): m is string => Boolean(m));
+  const ready = missing.length === 0;
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_360px]">
@@ -159,6 +165,11 @@ export function UploadStep({
         </div>
 
         <div className="mt-6 pb-20 md:pb-0">
+          {!ready && (
+            <p className="text-text-2 mb-3 text-sm" role="status">
+              Davom etish uchun: {missing.join(", ")}.
+            </p>
+          )}
           <StickyAction>
             <Button
               disabled={!ready}
